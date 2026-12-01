@@ -1,0 +1,26 @@
+{
+  "graph_type": "system_graph",
+  "network_name": "ACME Retail Ltd - hw network",
+  "nodes": 107,
+  "edges": 116,
+  "node_types": {
+    "data_asset": 33,
+    "external_entity": 3,
+    "host": 27,
+    "service": 37,
+    "zone": 7
+  },
+  "edge_relations": {
+    "contains": 27,
+    "data_flow": 10,
+    "exposes": 37,
+    "stores": 33,
+    "trust": 9
+  },
+  "firewall_rules_retained_for_reachability": 28,
+  "unresolved_data_flows": [
+    "F5",
+    "F6",
+    "F7"
+  ]
+}

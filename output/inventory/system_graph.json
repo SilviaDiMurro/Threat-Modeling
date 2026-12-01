@@ -1,0 +1,1940 @@
+{
+  "graph": {
+    "name": "ACME Retail Ltd - hw network",
+    "model_type": "system_graph",
+    "network_version": "1.0",
+    "cvss_version": "3.1",
+    "firewall_rule_count": 28
+  },
+  "nodes": [
+    {
+      "id": "asset:H01:catalogue",
+      "node_type": "data_asset",
+      "source_id": "H01:catalogue",
+      "label": "catalogue",
+      "host": "H01",
+      "name": "catalogue"
+    },
+    {
+      "id": "asset:H01:orders-cache",
+      "node_type": "data_asset",
+      "source_id": "H01:orders-cache",
+      "label": "orders-cache",
+      "host": "H01",
+      "name": "orders-cache"
+    },
+    {
+      "id": "asset:H02:zone-files",
+      "node_type": "data_asset",
+      "source_id": "H02:zone-files",
+      "label": "zone-files",
+      "host": "H02",
+      "name": "zone-files"
+    },
+    {
+      "id": "asset:H03:mailboxes",
+      "node_type": "data_asset",
+      "source_id": "H03:mailboxes",
+      "label": "mailboxes",
+      "host": "H03",
+      "name": "mailboxes"
+    },
+    {
+      "id": "asset:H04:vpn-credentials",
+      "node_type": "data_asset",
+      "source_id": "H04:vpn-credentials",
+      "label": "vpn-credentials",
+      "host": "H04",
+      "name": "vpn-credentials"
+    },
+    {
+      "id": "asset:H05:partner-files",
+      "node_type": "data_asset",
+      "source_id": "H05:partner-files",
+      "label": "partner-files",
+      "host": "H05",
+      "name": "partner-files"
+    },
+    {
+      "id": "asset:H07:user-files",
+      "node_type": "data_asset",
+      "source_id": "H07:user-files",
+      "label": "user-files",
+      "host": "H07",
+      "name": "user-files"
+    },
+    {
+      "id": "asset:H08:user-files",
+      "node_type": "data_asset",
+      "source_id": "H08:user-files",
+      "label": "user-files",
+      "host": "H08",
+      "name": "user-files"
+    },
+    {
+      "id": "asset:H09:user-files",
+      "node_type": "data_asset",
+      "source_id": "H09:user-files",
+      "label": "user-files",
+      "host": "H09",
+      "name": "user-files"
+    },
+    {
+      "id": "asset:H10:user-files",
+      "node_type": "data_asset",
+      "source_id": "H10:user-files",
+      "label": "user-files",
+      "host": "H10",
+      "name": "user-files"
+    },
+    {
+      "id": "asset:H11:domain-admin-credentials-cached",
+      "node_type": "data_asset",
+      "source_id": "H11:domain-admin-credentials-cached",
+      "label": "domain-admin-credentials-cached",
+      "host": "H11",
+      "name": "domain-admin-credentials-cached"
+    },
+    {
+      "id": "asset:H11:user-files",
+      "node_type": "data_asset",
+      "source_id": "H11:user-files",
+      "label": "user-files",
+      "host": "H11",
+      "name": "user-files"
+    },
+    {
+      "id": "asset:H12:user-files",
+      "node_type": "data_asset",
+      "source_id": "H12:user-files",
+      "label": "user-files",
+      "host": "H12",
+      "name": "user-files"
+    },
+    {
+      "id": "asset:H13:ad-database",
+      "node_type": "data_asset",
+      "source_id": "H13:ad-database",
+      "label": "ad-database",
+      "host": "H13",
+      "name": "ad-database"
+    },
+    {
+      "id": "asset:H13:password-hashes",
+      "node_type": "data_asset",
+      "source_id": "H13:password-hashes",
+      "label": "password-hashes",
+      "host": "H13",
+      "name": "password-hashes"
+    },
+    {
+      "id": "asset:H14:shared-documents",
+      "node_type": "data_asset",
+      "source_id": "H14:shared-documents",
+      "label": "shared-documents",
+      "host": "H14",
+      "name": "shared-documents"
+    },
+    {
+      "id": "asset:H15:internal-docs",
+      "node_type": "data_asset",
+      "source_id": "H15:internal-docs",
+      "label": "internal-docs",
+      "host": "H15",
+      "name": "internal-docs"
+    },
+    {
+      "id": "asset:H16:deploy-keys",
+      "node_type": "data_asset",
+      "source_id": "H16:deploy-keys",
+      "label": "deploy-keys",
+      "host": "H16",
+      "name": "deploy-keys"
+    },
+    {
+      "id": "asset:H16:source-code",
+      "node_type": "data_asset",
+      "source_id": "H16:source-code",
+      "label": "source-code",
+      "host": "H16",
+      "name": "source-code"
+    },
+    {
+      "id": "asset:H17:db-credentials",
+      "node_type": "data_asset",
+      "source_id": "H17:db-credentials",
+      "label": "db-credentials",
+      "host": "H17",
+      "name": "db-credentials"
+    },
+    {
+      "id": "asset:H17:session-data",
+      "node_type": "data_asset",
+      "source_id": "H17:session-data",
+      "label": "session-data",
+      "host": "H17",
+      "name": "session-data"
+    },
+    {
+      "id": "asset:H18:db-backups",
+      "node_type": "data_asset",
+      "source_id": "H18:db-backups",
+      "label": "db-backups",
+      "host": "H18",
+      "name": "db-backups"
+    },
+    {
+      "id": "asset:H19:audit-logs",
+      "node_type": "data_asset",
+      "source_id": "H19:audit-logs",
+      "label": "audit-logs",
+      "host": "H19",
+      "name": "audit-logs"
+    },
+    {
+      "id": "asset:H20:customer-pii",
+      "node_type": "data_asset",
+      "source_id": "H20:customer-pii",
+      "label": "customer-pii",
+      "host": "H20",
+      "name": "customer-pii"
+    },
+    {
+      "id": "asset:H20:payment-tokens",
+      "node_type": "data_asset",
+      "source_id": "H20:payment-tokens",
+      "label": "payment-tokens",
+      "host": "H20",
+      "name": "payment-tokens"
+    },
+    {
+      "id": "asset:H21:ledger",
+      "node_type": "data_asset",
+      "source_id": "H21:ledger",
+      "label": "ledger",
+      "host": "H21",
+      "name": "ledger"
+    },
+    {
+      "id": "asset:H21:payroll",
+      "node_type": "data_asset",
+      "source_id": "H21:payroll",
+      "label": "payroll",
+      "host": "H21",
+      "name": "payroll"
+    },
+    {
+      "id": "asset:H22:hr-records",
+      "node_type": "data_asset",
+      "source_id": "H22:hr-records",
+      "label": "hr-records",
+      "host": "H22",
+      "name": "hr-records"
+    },
+    {
+      "id": "asset:H23:source-checkouts",
+      "node_type": "data_asset",
+      "source_id": "H23:source-checkouts",
+      "label": "source-checkouts",
+      "host": "H23",
+      "name": "source-checkouts"
+    },
+    {
+      "id": "asset:H24:test-data",
+      "node_type": "data_asset",
+      "source_id": "H24:test-data",
+      "label": "test-data",
+      "host": "H24",
+      "name": "test-data"
+    },
+    {
+      "id": "asset:H25:deploy-keys",
+      "node_type": "data_asset",
+      "source_id": "H25:deploy-keys",
+      "label": "deploy-keys",
+      "host": "H25",
+      "name": "deploy-keys"
+    },
+    {
+      "id": "asset:H26:ssh-keys",
+      "node_type": "data_asset",
+      "source_id": "H26:ssh-keys",
+      "label": "ssh-keys",
+      "host": "H26",
+      "name": "ssh-keys"
+    },
+    {
+      "id": "asset:H27:dashboards",
+      "node_type": "data_asset",
+      "source_id": "H27:dashboards",
+      "label": "dashboards",
+      "host": "H27",
+      "name": "dashboards"
+    },
+    {
+      "id": "external:ext-customer",
+      "node_type": "external_entity",
+      "source_id": "ext-customer",
+      "label": "External customer"
+    },
+    {
+      "id": "external:ext-employee",
+      "node_type": "external_entity",
+      "source_id": "ext-employee",
+      "label": "Remote employee"
+    },
+    {
+      "id": "external:ext-partner",
+      "node_type": "external_entity",
+      "source_id": "ext-partner",
+      "label": "External partner"
+    },
+    {
+      "id": "host:H01",
+      "node_type": "host",
+      "source_id": "H01",
+      "label": "web-shop (H01)",
+      "name": "web-shop",
+      "zone": "dmz",
+      "os": "Ubuntu 20.04",
+      "role": "Public e-commerce front end",
+      "criticality": 4,
+      "vulnerability_count": 1
+    },
+    {
+      "id": "host:H02",
+      "node_type": "host",
+      "source_id": "H02",
+      "label": "dns (H02)",
+      "name": "dns",
+      "zone": "dmz",
+      "os": "Debian 11",
+      "role": "Public DNS",
+      "criticality": 2,
+      "vulnerability_count": 0
+    },
+    {
+      "id": "host:H03",
+      "node_type": "host",
+      "source_id": "H03",
+      "label": "mail-gw (H03)",
+      "name": "mail-gw",
+      "zone": "dmz",
+      "os": "Windows Server 2016",
+      "role": "Mail gateway",
+      "criticality": 3,
+      "vulnerability_count": 1
+    },
+    {
+      "id": "host:H04",
+      "node_type": "host",
+      "source_id": "H04",
+      "label": "vpn-gw (H04)",
+      "name": "vpn-gw",
+      "zone": "dmz",
+      "os": "Pulse Secure appliance",
+      "role": "Remote-access VPN",
+      "criticality": 4,
+      "vulnerability_count": 1
+    },
+    {
+      "id": "host:H05",
+      "node_type": "host",
+      "source_id": "H05",
+      "label": "ftp-partners (H05)",
+      "name": "ftp-partners",
+      "zone": "dmz",
+      "os": "Ubuntu 18.04",
+      "role": "Partner file exchange",
+      "criticality": 1,
+      "vulnerability_count": 1
+    },
+    {
+      "id": "host:H06",
+      "node_type": "host",
+      "source_id": "H06",
+      "label": "reverse-proxy (H06)",
+      "name": "reverse-proxy",
+      "zone": "dmz",
+      "os": "Debian 11",
+      "role": "Reverse proxy for intranet apps",
+      "criticality": 2,
+      "vulnerability_count": 0
+    },
+    {
+      "id": "host:H07",
+      "node_type": "host",
+      "source_id": "H07",
+      "label": "ws-reception (H07)",
+      "name": "ws-reception",
+      "zone": "corp-lan",
+      "os": "Windows 7",
+      "role": "Corporate endpoint",
+      "criticality": 1,
+      "vulnerability_count": 1
+    },
+    {
+      "id": "host:H08",
+      "node_type": "host",
+      "source_id": "H08",
+      "label": "ws-finance (H08)",
+      "name": "ws-finance",
+      "zone": "corp-lan",
+      "os": "Windows 7",
+      "role": "Corporate endpoint",
+      "criticality": 3,
+      "vulnerability_count": 1
+    },
+    {
+      "id": "host:H09",
+      "node_type": "host",
+      "source_id": "H09",
+      "label": "ws-engineer (H09)",
+      "name": "ws-engineer",
+      "zone": "corp-lan",
+      "os": "Ubuntu 20.04",
+      "role": "Corporate endpoint",
+      "criticality": 1,
+      "vulnerability_count": 1
+    },
+    {
+      "id": "host:H10",
+      "node_type": "host",
+      "source_id": "H10",
+      "label": "ws-hr (H10)",
+      "name": "ws-hr",
+      "zone": "corp-lan",
+      "os": "Windows 10 1909",
+      "role": "Corporate endpoint",
+      "criticality": 3,
+      "vulnerability_count": 1
+    },
+    {
+      "id": "host:H11",
+      "node_type": "host",
+      "source_id": "H11",
+      "label": "ws-admin (H11)",
+      "name": "ws-admin",
+      "zone": "corp-lan",
+      "os": "Ubuntu 20.04",
+      "role": "Corporate endpoint",
+      "criticality": 4,
+      "vulnerability_count": 1
+    },
+    {
+      "id": "host:H12",
+      "node_type": "host",
+      "source_id": "H12",
+      "label": "printer-floor2 (H12)",
+      "name": "printer-floor2",
+      "zone": "corp-lan",
+      "os": "Embedded",
+      "role": "Corporate endpoint",
+      "criticality": 1,
+      "vulnerability_count": 0
+    },
+    {
+      "id": "host:H13",
+      "node_type": "host",
+      "source_id": "H13",
+      "label": "dc01 (H13)",
+      "name": "dc01",
+      "zone": "server-lan",
+      "os": "Windows Server 2016",
+      "role": "Domain controller",
+      "criticality": 5,
+      "vulnerability_count": 1
+    },
+    {
+      "id": "host:H14",
+      "node_type": "host",
+      "source_id": "H14",
+      "label": "fileserver (H14)",
+      "name": "fileserver",
+      "zone": "server-lan",
+      "os": "Ubuntu 16.04",
+      "role": "File server",
+      "criticality": 3,
+      "vulnerability_count": 1
+    },
+    {
+      "id": "host:H15",
+      "node_type": "host",
+      "source_id": "H15",
+      "label": "wiki (H15)",
+      "name": "wiki",
+      "zone": "server-lan",
+      "os": "Ubuntu 20.04",
+      "role": "Intranet wiki",
+      "criticality": 2,
+      "vulnerability_count": 1
+    },
+    {
+      "id": "host:H16",
+      "node_type": "host",
+      "source_id": "H16",
+      "label": "gitlab (H16)",
+      "name": "gitlab",
+      "zone": "server-lan",
+      "os": "Ubuntu 20.04",
+      "role": "Source code and CI",
+      "criticality": 4,
+      "vulnerability_count": 1
+    },
+    {
+      "id": "host:H17",
+      "node_type": "host",
+      "source_id": "H17",
+      "label": "app-server (H17)",
+      "name": "app-server",
+      "zone": "server-lan",
+      "os": "Ubuntu 18.04",
+      "role": "Business application backend",
+      "criticality": 4,
+      "vulnerability_count": 1
+    },
+    {
+      "id": "host:H18",
+      "node_type": "host",
+      "source_id": "H18",
+      "label": "backup (H18)",
+      "name": "backup",
+      "zone": "server-lan",
+      "os": "Ubuntu 20.04 (kernel 5.10.0)",
+      "role": "Backup server",
+      "criticality": 4,
+      "vulnerability_count": 1
+    },
+    {
+      "id": "host:H19",
+      "node_type": "host",
+      "source_id": "H19",
+      "label": "log-server (H19)",
+      "name": "log-server",
+      "zone": "server-lan",
+      "os": "Ubuntu 20.04",
+      "role": "Central logging",
+      "criticality": 3,
+      "vulnerability_count": 1
+    },
+    {
+      "id": "host:H20",
+      "node_type": "host",
+      "source_id": "H20",
+      "label": "db-customers (H20)",
+      "name": "db-customers",
+      "zone": "db-zone",
+      "os": "Ubuntu 14.04 (kernel 3.13)",
+      "role": "Customer database",
+      "criticality": 5,
+      "vulnerability_count": 2
+    },
+    {
+      "id": "host:H21",
+      "node_type": "host",
+      "source_id": "H21",
+      "label": "db-finance (H21)",
+      "name": "db-finance",
+      "zone": "db-zone",
+      "os": "Ubuntu 20.04",
+      "role": "Finance database",
+      "criticality": 5,
+      "vulnerability_count": 1
+    },
+    {
+      "id": "host:H22",
+      "node_type": "host",
+      "source_id": "H22",
+      "label": "db-hr (H22)",
+      "name": "db-hr",
+      "zone": "db-zone",
+      "os": "Debian 12",
+      "role": "HR database (fully patched)",
+      "criticality": 3,
+      "vulnerability_count": 0
+    },
+    {
+      "id": "host:H23",
+      "node_type": "host",
+      "source_id": "H23",
+      "label": "dev-ws1 (H23)",
+      "name": "dev-ws1",
+      "zone": "dev-lan",
+      "os": "Ubuntu 22.04",
+      "role": "Developer workstation",
+      "criticality": 2,
+      "vulnerability_count": 1
+    },
+    {
+      "id": "host:H24",
+      "node_type": "host",
+      "source_id": "H24",
+      "label": "test-cms (H24)",
+      "name": "test-cms",
+      "zone": "dev-lan",
+      "os": "Ubuntu 18.04",
+      "role": "Test CMS",
+      "criticality": 2,
+      "vulnerability_count": 1
+    },
+    {
+      "id": "host:H25",
+      "node_type": "host",
+      "source_id": "H25",
+      "label": "ci-runner (H25)",
+      "name": "ci-runner",
+      "zone": "dev-lan",
+      "os": "Ubuntu 20.04",
+      "role": "CI runner",
+      "criticality": 3,
+      "vulnerability_count": 1
+    },
+    {
+      "id": "host:H26",
+      "node_type": "host",
+      "source_id": "H26",
+      "label": "jump-host (H26)",
+      "name": "jump-host",
+      "zone": "mgmt",
+      "os": "Ubuntu 18.04",
+      "role": "Administrative jump host",
+      "criticality": 4,
+      "vulnerability_count": 1
+    },
+    {
+      "id": "host:H27",
+      "node_type": "host",
+      "source_id": "H27",
+      "label": "monitoring (H27)",
+      "name": "monitoring",
+      "zone": "mgmt",
+      "os": "Ubuntu 20.04",
+      "role": "Monitoring",
+      "criticality": 2,
+      "vulnerability_count": 1
+    },
+    {
+      "id": "service:H01:http",
+      "node_type": "service",
+      "source_id": "H01:http",
+      "label": "H01:http",
+      "host": "H01",
+      "name": "http",
+      "product": "Apache httpd",
+      "version": "2.4.49",
+      "port": 80,
+      "network_exposed": true
+    },
+    {
+      "id": "service:H01:https",
+      "node_type": "service",
+      "source_id": "H01:https",
+      "label": "H01:https",
+      "host": "H01",
+      "name": "https",
+      "product": "Apache httpd",
+      "version": "2.4.49",
+      "port": 443,
+      "network_exposed": true
+    },
+    {
+      "id": "service:H02:dns",
+      "node_type": "service",
+      "source_id": "H02:dns",
+      "label": "H02:dns",
+      "host": "H02",
+      "name": "dns",
+      "product": "BIND",
+      "version": "9.16.1",
+      "port": 53,
+      "network_exposed": true
+    },
+    {
+      "id": "service:H03:https",
+      "node_type": "service",
+      "source_id": "H03:https",
+      "label": "H03:https",
+      "host": "H03",
+      "name": "https",
+      "product": "Microsoft Exchange Server",
+      "version": "2016 CU18",
+      "port": 443,
+      "network_exposed": true
+    },
+    {
+      "id": "service:H03:smtp",
+      "node_type": "service",
+      "source_id": "H03:smtp",
+      "label": "H03:smtp",
+      "host": "H03",
+      "name": "smtp",
+      "product": "Microsoft Exchange Server",
+      "version": "2016 CU18",
+      "port": 25,
+      "network_exposed": true
+    },
+    {
+      "id": "service:H04:https",
+      "node_type": "service",
+      "source_id": "H04:https",
+      "label": "H04:https",
+      "host": "H04",
+      "name": "https",
+      "product": "Pulse Connect Secure",
+      "version": "9.0R3",
+      "port": 443,
+      "network_exposed": true
+    },
+    {
+      "id": "service:H05:ftp",
+      "node_type": "service",
+      "source_id": "H05:ftp",
+      "label": "H05:ftp",
+      "host": "H05",
+      "name": "ftp",
+      "product": "vsftpd",
+      "version": "2.3.4",
+      "port": 21,
+      "network_exposed": true
+    },
+    {
+      "id": "service:H06:http",
+      "node_type": "service",
+      "source_id": "H06:http",
+      "label": "H06:http",
+      "host": "H06",
+      "name": "http",
+      "product": "nginx",
+      "version": "1.22.1",
+      "port": 80,
+      "network_exposed": true
+    },
+    {
+      "id": "service:H07:smb",
+      "node_type": "service",
+      "source_id": "H07:smb",
+      "label": "H07:smb",
+      "host": "H07",
+      "name": "smb",
+      "product": "SMBv1",
+      "version": "1.0",
+      "port": 445,
+      "network_exposed": true
+    },
+    {
+      "id": "service:H08:rdp",
+      "node_type": "service",
+      "source_id": "H08:rdp",
+      "label": "H08:rdp",
+      "host": "H08",
+      "name": "rdp",
+      "product": "Microsoft RDP",
+      "version": "6.1",
+      "port": 3389,
+      "network_exposed": true
+    },
+    {
+      "id": "service:H09:polkit",
+      "node_type": "service",
+      "source_id": "H09:polkit",
+      "label": "H09:polkit",
+      "host": "H09",
+      "name": "polkit",
+      "product": "polkit",
+      "version": "0.105",
+      "port": 0,
+      "network_exposed": false
+    },
+    {
+      "id": "service:H10:spooler",
+      "node_type": "service",
+      "source_id": "H10:spooler",
+      "label": "H10:spooler",
+      "host": "H10",
+      "name": "spooler",
+      "product": "Print Spooler",
+      "version": "10.0.18363",
+      "port": 445,
+      "network_exposed": true
+    },
+    {
+      "id": "service:H11:ssh",
+      "node_type": "service",
+      "source_id": "H11:ssh",
+      "label": "H11:ssh",
+      "host": "H11",
+      "name": "ssh",
+      "product": "OpenSSH",
+      "version": "8.2p1",
+      "port": 22,
+      "network_exposed": true
+    },
+    {
+      "id": "service:H11:sudo",
+      "node_type": "service",
+      "source_id": "H11:sudo",
+      "label": "H11:sudo",
+      "host": "H11",
+      "name": "sudo",
+      "product": "sudo",
+      "version": "1.8.31",
+      "port": 0,
+      "network_exposed": false
+    },
+    {
+      "id": "service:H12:http",
+      "node_type": "service",
+      "source_id": "H12:http",
+      "label": "H12:http",
+      "host": "H12",
+      "name": "http",
+      "product": "Embedded web UI",
+      "version": "1.0",
+      "port": 80,
+      "network_exposed": true
+    },
+    {
+      "id": "service:H13:ldap",
+      "node_type": "service",
+      "source_id": "H13:ldap",
+      "label": "H13:ldap",
+      "host": "H13",
+      "name": "ldap",
+      "product": "Active Directory",
+      "version": "2016",
+      "port": 389,
+      "network_exposed": true
+    },
+    {
+      "id": "service:H13:netlogon",
+      "node_type": "service",
+      "source_id": "H13:netlogon",
+      "label": "H13:netlogon",
+      "host": "H13",
+      "name": "netlogon",
+      "product": "Netlogon",
+      "version": "2016",
+      "port": 445,
+      "network_exposed": true
+    },
+    {
+      "id": "service:H13:smb",
+      "node_type": "service",
+      "source_id": "H13:smb",
+      "label": "H13:smb",
+      "host": "H13",
+      "name": "smb",
+      "product": "Active Directory",
+      "version": "2016",
+      "port": 445,
+      "network_exposed": true
+    },
+    {
+      "id": "service:H14:smb",
+      "node_type": "service",
+      "source_id": "H14:smb",
+      "label": "H14:smb",
+      "host": "H14",
+      "name": "smb",
+      "product": "Samba",
+      "version": "4.5.9",
+      "port": 445,
+      "network_exposed": true
+    },
+    {
+      "id": "service:H15:http",
+      "node_type": "service",
+      "source_id": "H15:http",
+      "label": "H15:http",
+      "host": "H15",
+      "name": "http",
+      "product": "Atlassian Confluence",
+      "version": "7.18.0",
+      "port": 8090,
+      "network_exposed": true
+    },
+    {
+      "id": "service:H16:https",
+      "node_type": "service",
+      "source_id": "H16:https",
+      "label": "H16:https",
+      "host": "H16",
+      "name": "https",
+      "product": "GitLab CE",
+      "version": "13.9.3",
+      "port": 443,
+      "network_exposed": true
+    },
+    {
+      "id": "service:H16:ssh",
+      "node_type": "service",
+      "source_id": "H16:ssh",
+      "label": "H16:ssh",
+      "host": "H16",
+      "name": "ssh",
+      "product": "OpenSSH",
+      "version": "8.2p1",
+      "port": 22,
+      "network_exposed": true
+    },
+    {
+      "id": "service:H17:http",
+      "node_type": "service",
+      "source_id": "H17:http",
+      "label": "H17:http",
+      "host": "H17",
+      "name": "http",
+      "product": "Apache Struts",
+      "version": "2.3.31",
+      "port": 8080,
+      "network_exposed": true
+    },
+    {
+      "id": "service:H18:kernel",
+      "node_type": "service",
+      "source_id": "H18:kernel",
+      "label": "H18:kernel",
+      "host": "H18",
+      "name": "kernel",
+      "product": "Linux kernel",
+      "version": "5.10.0",
+      "port": 0,
+      "network_exposed": false
+    },
+    {
+      "id": "service:H18:ssh",
+      "node_type": "service",
+      "source_id": "H18:ssh",
+      "label": "H18:ssh",
+      "host": "H18",
+      "name": "ssh",
+      "product": "OpenSSH",
+      "version": "8.2p1",
+      "port": 22,
+      "network_exposed": true
+    },
+    {
+      "id": "service:H19:logstash",
+      "node_type": "service",
+      "source_id": "H19:logstash",
+      "label": "H19:logstash",
+      "host": "H19",
+      "name": "logstash",
+      "product": "Apache Log4j2 (Logstash)",
+      "version": "2.14.1",
+      "port": 5044,
+      "network_exposed": true
+    },
+    {
+      "id": "service:H20:kernel",
+      "node_type": "service",
+      "source_id": "H20:kernel",
+      "label": "H20:kernel",
+      "host": "H20",
+      "name": "kernel",
+      "product": "Linux kernel",
+      "version": "3.13",
+      "port": 0,
+      "network_exposed": false
+    },
+    {
+      "id": "service:H20:mysql",
+      "node_type": "service",
+      "source_id": "H20:mysql",
+      "label": "H20:mysql",
+      "host": "H20",
+      "name": "mysql",
+      "product": "MySQL",
+      "version": "5.5.22",
+      "port": 3306,
+      "network_exposed": true
+    },
+    {
+      "id": "service:H21:polkit",
+      "node_type": "service",
+      "source_id": "H21:polkit",
+      "label": "H21:polkit",
+      "host": "H21",
+      "name": "polkit",
+      "product": "polkit",
+      "version": "0.105",
+      "port": 0,
+      "network_exposed": false
+    },
+    {
+      "id": "service:H21:postgres",
+      "node_type": "service",
+      "source_id": "H21:postgres",
+      "label": "H21:postgres",
+      "host": "H21",
+      "name": "postgres",
+      "product": "PostgreSQL",
+      "version": "12.9",
+      "port": 5432,
+      "network_exposed": true
+    },
+    {
+      "id": "service:H22:postgres",
+      "node_type": "service",
+      "source_id": "H22:postgres",
+      "label": "H22:postgres",
+      "host": "H22",
+      "name": "postgres",
+      "product": "PostgreSQL",
+      "version": "15.4",
+      "port": 5432,
+      "network_exposed": true
+    },
+    {
+      "id": "service:H23:http",
+      "node_type": "service",
+      "source_id": "H23:http",
+      "label": "H23:http",
+      "host": "H23",
+      "name": "http",
+      "product": "Spring Framework on Tomcat",
+      "version": "5.3.17",
+      "port": 8080,
+      "network_exposed": true
+    },
+    {
+      "id": "service:H24:http",
+      "node_type": "service",
+      "source_id": "H24:http",
+      "label": "H24:http",
+      "host": "H24",
+      "name": "http",
+      "product": "Drupal",
+      "version": "8.4.5",
+      "port": 80,
+      "network_exposed": true
+    },
+    {
+      "id": "service:H25:ssh",
+      "node_type": "service",
+      "source_id": "H25:ssh",
+      "label": "H25:ssh",
+      "host": "H25",
+      "name": "ssh",
+      "product": "OpenSSH",
+      "version": "8.2p1",
+      "port": 22,
+      "network_exposed": true
+    },
+    {
+      "id": "service:H25:sudo",
+      "node_type": "service",
+      "source_id": "H25:sudo",
+      "label": "H25:sudo",
+      "host": "H25",
+      "name": "sudo",
+      "product": "sudo",
+      "version": "1.8.31",
+      "port": 0,
+      "network_exposed": false
+    },
+    {
+      "id": "service:H26:ssh",
+      "node_type": "service",
+      "source_id": "H26:ssh",
+      "label": "H26:ssh",
+      "host": "H26",
+      "name": "ssh",
+      "product": "OpenSSH",
+      "version": "7.7",
+      "port": 22,
+      "network_exposed": true
+    },
+    {
+      "id": "service:H27:http",
+      "node_type": "service",
+      "source_id": "H27:http",
+      "label": "H27:http",
+      "host": "H27",
+      "name": "http",
+      "product": "Grafana",
+      "version": "8.3.0",
+      "port": 3000,
+      "network_exposed": true
+    },
+    {
+      "id": "zone:corp-lan",
+      "node_type": "zone",
+      "source_id": "corp-lan",
+      "label": "corp-lan",
+      "trusted": true
+    },
+    {
+      "id": "zone:db-zone",
+      "node_type": "zone",
+      "source_id": "db-zone",
+      "label": "db-zone",
+      "trusted": true
+    },
+    {
+      "id": "zone:dev-lan",
+      "node_type": "zone",
+      "source_id": "dev-lan",
+      "label": "dev-lan",
+      "trusted": true
+    },
+    {
+      "id": "zone:dmz",
+      "node_type": "zone",
+      "source_id": "dmz",
+      "label": "dmz",
+      "trusted": false
+    },
+    {
+      "id": "zone:internet",
+      "node_type": "zone",
+      "source_id": "internet",
+      "label": "internet",
+      "trusted": false
+    },
+    {
+      "id": "zone:mgmt",
+      "node_type": "zone",
+      "source_id": "mgmt",
+      "label": "mgmt",
+      "trusted": true
+    },
+    {
+      "id": "zone:server-lan",
+      "node_type": "zone",
+      "source_id": "server-lan",
+      "label": "server-lan",
+      "trusted": true
+    }
+  ],
+  "edges": [
+    {
+      "source": "external:ext-customer",
+      "target": "service:H01:https",
+      "key": 0,
+      "relation": "data_flow",
+      "source_id": "F1",
+      "protocol": "HTTPS",
+      "data": "orders",
+      "resolved_service": true,
+      "crosses_trust_boundary": true
+    },
+    {
+      "source": "external:ext-employee",
+      "target": "service:H04:https",
+      "key": 0,
+      "relation": "data_flow",
+      "source_id": "F9",
+      "protocol": "HTTPS",
+      "data": "vpn-session",
+      "resolved_service": true,
+      "crosses_trust_boundary": true
+    },
+    {
+      "source": "external:ext-partner",
+      "target": "service:H05:ftp",
+      "key": 0,
+      "relation": "data_flow",
+      "source_id": "F8",
+      "protocol": "FTP",
+      "data": "partner-files",
+      "resolved_service": true,
+      "crosses_trust_boundary": true
+    },
+    {
+      "source": "host:H01",
+      "target": "asset:H01:catalogue",
+      "key": 0,
+      "relation": "stores"
+    },
+    {
+      "source": "host:H01",
+      "target": "asset:H01:orders-cache",
+      "key": 0,
+      "relation": "stores"
+    },
+    {
+      "source": "host:H01",
+      "target": "service:H01:http",
+      "key": 0,
+      "relation": "exposes",
+      "port": 80
+    },
+    {
+      "source": "host:H01",
+      "target": "service:H01:https",
+      "key": 0,
+      "relation": "exposes",
+      "port": 443
+    },
+    {
+      "source": "host:H01",
+      "target": "service:H17:http",
+      "key": 0,
+      "relation": "data_flow",
+      "source_id": "F2",
+      "protocol": "HTTP",
+      "data": "order-requests",
+      "resolved_service": true,
+      "crosses_trust_boundary": true
+    },
+    {
+      "source": "host:H02",
+      "target": "asset:H02:zone-files",
+      "key": 0,
+      "relation": "stores"
+    },
+    {
+      "source": "host:H02",
+      "target": "service:H02:dns",
+      "key": 0,
+      "relation": "exposes",
+      "port": 53
+    },
+    {
+      "source": "host:H03",
+      "target": "asset:H03:mailboxes",
+      "key": 0,
+      "relation": "stores"
+    },
+    {
+      "source": "host:H03",
+      "target": "service:H03:https",
+      "key": 0,
+      "relation": "exposes",
+      "port": 443
+    },
+    {
+      "source": "host:H03",
+      "target": "service:H03:smtp",
+      "key": 0,
+      "relation": "exposes",
+      "port": 25
+    },
+    {
+      "source": "host:H04",
+      "target": "asset:H04:vpn-credentials",
+      "key": 0,
+      "relation": "stores"
+    },
+    {
+      "source": "host:H04",
+      "target": "service:H04:https",
+      "key": 0,
+      "relation": "exposes",
+      "port": 443
+    },
+    {
+      "source": "host:H05",
+      "target": "asset:H05:partner-files",
+      "key": 0,
+      "relation": "stores"
+    },
+    {
+      "source": "host:H05",
+      "target": "service:H05:ftp",
+      "key": 0,
+      "relation": "exposes",
+      "port": 21
+    },
+    {
+      "source": "host:H06",
+      "target": "service:H06:http",
+      "key": 0,
+      "relation": "exposes",
+      "port": 80
+    },
+    {
+      "source": "host:H07",
+      "target": "asset:H07:user-files",
+      "key": 0,
+      "relation": "stores"
+    },
+    {
+      "source": "host:H07",
+      "target": "service:H07:smb",
+      "key": 0,
+      "relation": "exposes",
+      "port": 445
+    },
+    {
+      "source": "host:H08",
+      "target": "asset:H08:user-files",
+      "key": 0,
+      "relation": "stores"
+    },
+    {
+      "source": "host:H08",
+      "target": "service:H08:rdp",
+      "key": 0,
+      "relation": "exposes",
+      "port": 3389
+    },
+    {
+      "source": "host:H09",
+      "target": "asset:H09:user-files",
+      "key": 0,
+      "relation": "stores"
+    },
+    {
+      "source": "host:H09",
+      "target": "service:H09:polkit",
+      "key": 0,
+      "relation": "exposes",
+      "port": 0
+    },
+    {
+      "source": "host:H10",
+      "target": "asset:H10:user-files",
+      "key": 0,
+      "relation": "stores"
+    },
+    {
+      "source": "host:H10",
+      "target": "service:H10:spooler",
+      "key": 0,
+      "relation": "exposes",
+      "port": 445
+    },
+    {
+      "source": "host:H11",
+      "target": "asset:H11:domain-admin-credentials-cached",
+      "key": 0,
+      "relation": "stores"
+    },
+    {
+      "source": "host:H11",
+      "target": "asset:H11:user-files",
+      "key": 0,
+      "relation": "stores"
+    },
+    {
+      "source": "host:H11",
+      "target": "host:H13",
+      "key": 0,
+      "relation": "trust",
+      "source_id": "T6",
+      "trust_type": "cached-domain-admin-credentials",
+      "grants": "root",
+      "requires": "root on source",
+      "crosses_trust_boundary": true
+    },
+    {
+      "source": "host:H11",
+      "target": "service:H11:ssh",
+      "key": 0,
+      "relation": "exposes",
+      "port": 22
+    },
+    {
+      "source": "host:H11",
+      "target": "service:H11:sudo",
+      "key": 0,
+      "relation": "exposes",
+      "port": 0
+    },
+    {
+      "source": "host:H12",
+      "target": "asset:H12:user-files",
+      "key": 0,
+      "relation": "stores"
+    },
+    {
+      "source": "host:H12",
+      "target": "service:H12:http",
+      "key": 0,
+      "relation": "exposes",
+      "port": 80
+    },
+    {
+      "source": "host:H13",
+      "target": "asset:H13:ad-database",
+      "key": 0,
+      "relation": "stores"
+    },
+    {
+      "source": "host:H13",
+      "target": "asset:H13:password-hashes",
+      "key": 0,
+      "relation": "stores"
+    },
+    {
+      "source": "host:H13",
+      "target": "host:H14",
+      "key": 0,
+      "relation": "trust",
+      "source_id": "T7",
+      "trust_type": "domain-admin",
+      "grants": "root",
+      "requires": "root on source",
+      "crosses_trust_boundary": false
+    },
+    {
+      "source": "host:H13",
+      "target": "host:H26",
+      "key": 0,
+      "relation": "trust",
+      "source_id": "T8",
+      "trust_type": "domain-admin",
+      "grants": "root",
+      "requires": "root on source",
+      "crosses_trust_boundary": true
+    },
+    {
+      "source": "host:H13",
+      "target": "service:H13:ldap",
+      "key": 0,
+      "relation": "exposes",
+      "port": 389
+    },
+    {
+      "source": "host:H13",
+      "target": "service:H13:netlogon",
+      "key": 0,
+      "relation": "exposes",
+      "port": 445
+    },
+    {
+      "source": "host:H13",
+      "target": "service:H13:smb",
+      "key": 0,
+      "relation": "exposes",
+      "port": 445
+    },
+    {
+      "source": "host:H14",
+      "target": "asset:H14:shared-documents",
+      "key": 0,
+      "relation": "stores"
+    },
+    {
+      "source": "host:H14",
+      "target": "service:H14:smb",
+      "key": 0,
+      "relation": "exposes",
+      "port": 445
+    },
+    {
+      "source": "host:H15",
+      "target": "asset:H15:internal-docs",
+      "key": 0,
+      "relation": "stores"
+    },
+    {
+      "source": "host:H15",
+      "target": "service:H15:http",
+      "key": 0,
+      "relation": "exposes",
+      "port": 8090
+    },
+    {
+      "source": "host:H16",
+      "target": "asset:H16:deploy-keys",
+      "key": 0,
+      "relation": "stores"
+    },
+    {
+      "source": "host:H16",
+      "target": "asset:H16:source-code",
+      "key": 0,
+      "relation": "stores"
+    },
+    {
+      "source": "host:H16",
+      "target": "host:H17",
+      "key": 0,
+      "relation": "trust",
+      "source_id": "T4",
+      "trust_type": "ci-deploy-key",
+      "grants": "user",
+      "requires": null,
+      "crosses_trust_boundary": false
+    },
+    {
+      "source": "host:H16",
+      "target": "service:H16:https",
+      "key": 0,
+      "relation": "exposes",
+      "port": 443
+    },
+    {
+      "source": "host:H16",
+      "target": "service:H16:ssh",
+      "key": 0,
+      "relation": "exposes",
+      "port": 22
+    },
+    {
+      "source": "host:H17",
+      "target": "asset:H17:db-credentials",
+      "key": 0,
+      "relation": "stores"
+    },
+    {
+      "source": "host:H17",
+      "target": "asset:H17:session-data",
+      "key": 0,
+      "relation": "stores"
+    },
+    {
+      "source": "host:H17",
+      "target": "host:H20",
+      "key": 0,
+      "relation": "trust",
+      "source_id": "T9",
+      "trust_type": "db-credentials-in-config",
+      "grants": "user",
+      "requires": "user on source",
+      "crosses_trust_boundary": true
+    },
+    {
+      "source": "host:H17",
+      "target": "service:H17:http",
+      "key": 0,
+      "relation": "exposes",
+      "port": 8080
+    },
+    {
+      "source": "host:H17",
+      "target": "service:H20:mysql",
+      "key": 0,
+      "relation": "data_flow",
+      "source_id": "F3",
+      "protocol": "MySQL",
+      "data": "customer-records",
+      "resolved_service": true,
+      "crosses_trust_boundary": true
+    },
+    {
+      "source": "host:H17",
+      "target": "service:H21:postgres",
+      "key": 0,
+      "relation": "data_flow",
+      "source_id": "F4",
+      "protocol": "PostgreSQL",
+      "data": "invoices",
+      "resolved_service": true,
+      "crosses_trust_boundary": true
+    },
+    {
+      "source": "host:H18",
+      "target": "asset:H18:db-backups",
+      "key": 0,
+      "relation": "stores"
+    },
+    {
+      "source": "host:H18",
+      "target": "host:H20",
+      "key": 0,
+      "relation": "data_flow",
+      "source_id": "F5",
+      "protocol": "SSH",
+      "data": "db-backup",
+      "resolved_service": false,
+      "crosses_trust_boundary": true
+    },
+    {
+      "source": "host:H18",
+      "target": "host:H21",
+      "key": 0,
+      "relation": "data_flow",
+      "source_id": "F6",
+      "protocol": "SSH",
+      "data": "db-backup",
+      "resolved_service": false,
+      "crosses_trust_boundary": true
+    },
+    {
+      "source": "host:H18",
+      "target": "host:H21",
+      "key": 1,
+      "relation": "trust",
+      "source_id": "T3",
+      "trust_type": "backup-agent-credentials",
+      "grants": "user",
+      "requires": null,
+      "crosses_trust_boundary": true
+    },
+    {
+      "source": "host:H18",
+      "target": "host:H22",
+      "key": 0,
+      "relation": "data_flow",
+      "source_id": "F7",
+      "protocol": "SSH",
+      "data": "db-backup",
+      "resolved_service": false,
+      "crosses_trust_boundary": true
+    },
+    {
+      "source": "host:H18",
+      "target": "service:H18:kernel",
+      "key": 0,
+      "relation": "exposes",
+      "port": 0
+    },
+    {
+      "source": "host:H18",
+      "target": "service:H18:ssh",
+      "key": 0,
+      "relation": "exposes",
+      "port": 22
+    },
+    {
+      "source": "host:H19",
+      "target": "asset:H19:audit-logs",
+      "key": 0,
+      "relation": "stores"
+    },
+    {
+      "source": "host:H19",
+      "target": "service:H19:logstash",
+      "key": 0,
+      "relation": "exposes",
+      "port": 5044
+    },
+    {
+      "source": "host:H19",
+      "target": "service:H27:http",
+      "key": 0,
+      "relation": "data_flow",
+      "source_id": "F10",
+      "protocol": "HTTP",
+      "data": "metrics",
+      "resolved_service": true,
+      "crosses_trust_boundary": true
+    },
+    {
+      "source": "host:H20",
+      "target": "asset:H20:customer-pii",
+      "key": 0,
+      "relation": "stores"
+    },
+    {
+      "source": "host:H20",
+      "target": "asset:H20:payment-tokens",
+      "key": 0,
+      "relation": "stores"
+    },
+    {
+      "source": "host:H20",
+      "target": "service:H20:kernel",
+      "key": 0,
+      "relation": "exposes",
+      "port": 0
+    },
+    {
+      "source": "host:H20",
+      "target": "service:H20:mysql",
+      "key": 0,
+      "relation": "exposes",
+      "port": 3306
+    },
+    {
+      "source": "host:H21",
+      "target": "asset:H21:ledger",
+      "key": 0,
+      "relation": "stores"
+    },
+    {
+      "source": "host:H21",
+      "target": "asset:H21:payroll",
+      "key": 0,
+      "relation": "stores"
+    },
+    {
+      "source": "host:H21",
+      "target": "service:H21:polkit",
+      "key": 0,
+      "relation": "exposes",
+      "port": 0
+    },
+    {
+      "source": "host:H21",
+      "target": "service:H21:postgres",
+      "key": 0,
+      "relation": "exposes",
+      "port": 5432
+    },
+    {
+      "source": "host:H22",
+      "target": "asset:H22:hr-records",
+      "key": 0,
+      "relation": "stores"
+    },
+    {
+      "source": "host:H22",
+      "target": "service:H22:postgres",
+      "key": 0,
+      "relation": "exposes",
+      "port": 5432
+    },
+    {
+      "source": "host:H23",
+      "target": "asset:H23:source-checkouts",
+      "key": 0,
+      "relation": "stores"
+    },
+    {
+      "source": "host:H23",
+      "target": "service:H23:http",
+      "key": 0,
+      "relation": "exposes",
+      "port": 8080
+    },
+    {
+      "source": "host:H24",
+      "target": "asset:H24:test-data",
+      "key": 0,
+      "relation": "stores"
+    },
+    {
+      "source": "host:H24",
+      "target": "service:H24:http",
+      "key": 0,
+      "relation": "exposes",
+      "port": 80
+    },
+    {
+      "source": "host:H25",
+      "target": "asset:H25:deploy-keys",
+      "key": 0,
+      "relation": "stores"
+    },
+    {
+      "source": "host:H25",
+      "target": "host:H16",
+      "key": 0,
+      "relation": "trust",
+      "source_id": "T5",
+      "trust_type": "runner-token",
+      "grants": "user",
+      "requires": null,
+      "crosses_trust_boundary": true
+    },
+    {
+      "source": "host:H25",
+      "target": "service:H25:ssh",
+      "key": 0,
+      "relation": "exposes",
+      "port": 22
+    },
+    {
+      "source": "host:H25",
+      "target": "service:H25:sudo",
+      "key": 0,
+      "relation": "exposes",
+      "port": 0
+    },
+    {
+      "source": "host:H26",
+      "target": "asset:H26:ssh-keys",
+      "key": 0,
+      "relation": "stores"
+    },
+    {
+      "source": "host:H26",
+      "target": "host:H18",
+      "key": 0,
+      "relation": "trust",
+      "source_id": "T1",
+      "trust_type": "ssh-key",
+      "grants": "user",
+      "requires": null,
+      "crosses_trust_boundary": true
+    },
+    {
+      "source": "host:H26",
+      "target": "host:H20",
+      "key": 0,
+      "relation": "trust",
+      "source_id": "T2",
+      "trust_type": "ssh-key",
+      "grants": "user",
+      "requires": null,
+      "crosses_trust_boundary": true
+    },
+    {
+      "source": "host:H26",
+      "target": "service:H26:ssh",
+      "key": 0,
+      "relation": "exposes",
+      "port": 22
+    },
+    {
+      "source": "host:H27",
+      "target": "asset:H27:dashboards",
+      "key": 0,
+      "relation": "stores"
+    },
+    {
+      "source": "host:H27",
+      "target": "service:H27:http",
+      "key": 0,
+      "relation": "exposes",
+      "port": 3000
+    },
+    {
+      "source": "zone:corp-lan",
+      "target": "host:H07",
+      "key": 0,
+      "relation": "contains"
+    },
+    {
+      "source": "zone:corp-lan",
+      "target": "host:H08",
+      "key": 0,
+      "relation": "contains"
+    },
+    {
+      "source": "zone:corp-lan",
+      "target": "host:H09",
+      "key": 0,
+      "relation": "contains"
+    },
+    {
+      "source": "zone:corp-lan",
+      "target": "host:H10",
+      "key": 0,
+      "relation": "contains"
+    },
+    {
+      "source": "zone:corp-lan",
+      "target": "host:H11",
+      "key": 0,
+      "relation": "contains"
+    },
+    {
+      "source": "zone:corp-lan",
+      "target": "host:H12",
+      "key": 0,
+      "relation": "contains"
+    },
+    {
+      "source": "zone:db-zone",
+      "target": "host:H20",
+      "key": 0,
+      "relation": "contains"
+    },
+    {
+      "source": "zone:db-zone",
+      "target": "host:H21",
+      "key": 0,
+      "relation": "contains"
+    },
+    {
+      "source": "zone:db-zone",
+      "target": "host:H22",
+      "key": 0,
+      "relation": "contains"
+    },
+    {
+      "source": "zone:dev-lan",
+      "target": "host:H23",
+      "key": 0,
+      "relation": "contains"
+    },
+    {
+      "source": "zone:dev-lan",
+      "target": "host:H24",
+      "key": 0,
+      "relation": "contains"
+    },
+    {
+      "source": "zone:dev-lan",
+      "target": "host:H25",
+      "key": 0,
+      "relation": "contains"
+    },
+    {
+      "source": "zone:dmz",
+      "target": "host:H01",
+      "key": 0,
+      "relation": "contains"
+    },
+    {
+      "source": "zone:dmz",
+      "target": "host:H02",
+      "key": 0,
+      "relation": "contains"
+    },
+    {
+      "source": "zone:dmz",
+      "target": "host:H03",
+      "key": 0,
+      "relation": "contains"
+    },
+    {
+      "source": "zone:dmz",
+      "target": "host:H04",
+      "key": 0,
+      "relation": "contains"
+    },
+    {
+      "source": "zone:dmz",
+      "target": "host:H05",
+      "key": 0,
+      "relation": "contains"
+    },
+    {
+      "source": "zone:dmz",
+      "target": "host:H06",
+      "key": 0,
+      "relation": "contains"
+    },
+    {
+      "source": "zone:mgmt",
+      "target": "host:H26",
+      "key": 0,
+      "relation": "contains"
+    },
+    {
+      "source": "zone:mgmt",
+      "target": "host:H27",
+      "key": 0,
+      "relation": "contains"
+    },
+    {
+      "source": "zone:server-lan",
+      "target": "host:H13",
+      "key": 0,
+      "relation": "contains"
+    },
+    {
+      "source": "zone:server-lan",
+      "target": "host:H14",
+      "key": 0,
+      "relation": "contains"
+    },
+    {
+      "source": "zone:server-lan",
+      "target": "host:H15",
+      "key": 0,
+      "relation": "contains"
+    },
+    {
+      "source": "zone:server-lan",
+      "target": "host:H16",
+      "key": 0,
+      "relation": "contains"
+    },
+    {
+      "source": "zone:server-lan",
+      "target": "host:H17",
+      "key": 0,
+      "relation": "contains"
+    },
+    {
+      "source": "zone:server-lan",
+      "target": "host:H18",
+      "key": 0,
+      "relation": "contains"
+    },
+    {
+      "source": "zone:server-lan",
+      "target": "host:H19",
+      "key": 0,
+      "relation": "contains"
+    }
+  ]
+}

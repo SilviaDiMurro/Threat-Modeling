@@ -1,0 +1,2 @@
+# Runtime dependency for the typed system graph and later attack graph.
+networkx==3.2.1
