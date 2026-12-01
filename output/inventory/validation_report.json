@@ -1,0 +1,11 @@
+{
+  "valid": true,
+  "error_count": 0,
+  "warning_count": 3,
+  "errors": [],
+  "warnings": [
+    "data flow 'F5' uses SSH to 'H20', but that destination has no declared matching service",
+    "data flow 'F6' uses SSH to 'H21', but that destination has no declared matching service",
+    "data flow 'F7' uses SSH to 'H22', but that destination has no declared matching service"
+  ]
+}

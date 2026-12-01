@@ -1,0 +1,17 @@
+{
+  "network_name": "ACME Retail Ltd - hw network",
+  "network_version": "1.0",
+  "zones": 7,
+  "hosts": 27,
+  "firewall_rules": 28,
+  "trust_relations": 9,
+  "data_flows": 10,
+  "attacker_scenarios": 2,
+  "goals": 3,
+  "mitigations": 18,
+  "unique_cves": 22,
+  "cve_instances": 24,
+  "misconfigurations": 2,
+  "declared_total_mitigation_cost": 246700,
+  "calculated_total_mitigation_cost": 246700
+}
