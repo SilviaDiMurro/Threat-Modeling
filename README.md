@@ -1,51 +1,54 @@
 # Threat-Modeling
 
-Automated threat modelling and multi-step attack graph analysis for Security Governance HW3.
+This repository contains the work for the Security Governance HW3 on automated threat modelling and multi-step attacks.
 
-## Task 1 — System model
+Task 1 is complete: the project validates the network inventory, builds a system graph, produces the Level-1 DFD, and computes the reachability matrix.
 
-The current Task 1 implementation validates the supplied inventory, constructs a typed system graph, and exports the automated Level-1 DFD.
-
-### Requirements
+## Requirements
 
 ```bash
 python3 -m pip install -r requirements.txt
 ```
 
-The Level-1 PNG renderer uses the macOS system utility `sips`; it is already available on the target workstation. The script always writes the portable DOT and SVG sources before rasterizing the PNG.
+The only Python dependency is NetworkX. On macOS, the Level-1 DFD script uses the built-in `sips` command to turn the SVG into a PNG.
 
-### Run
+## How to run it
 
-Run commands from the repository root:
+Run these commands from the project root:
 
 ```bash
-# Validate network.json and export the validation report and inventory summary.
+# Validate the input file.
 python3 script/loader.py network.json
 
-# Build the typed NetworkX MultiDiGraph and export it as JSON.
+# Build the graph of zones, hosts, services, assets, flows and trust relations.
 python3 script/model.py network.json
 
-# Generate the detailed, automated Level-1 DFD.
+# Generate the detailed Level-1 DFD.
 python3 script/generate_dfd.py network.json
 
-# Generate directional ACL and service-aware reachability matrices.
+# Build the ACL and service-aware reachability matrices.
 python3 script/reachability.py network.json
 
-# Run all sanity tests.
+# Run the tests.
 python3 -m unittest discover -s test -v
 ```
 
-### Outputs
+## Main outputs
 
-- `output/inventory/validation_report.json` — blocking validation errors and non-blocking semantic warnings.
-- `output/inventory/network_summary.json` — inventory counts.
-- `output/inventory/system_graph.json` and `system_graph_summary.json` — typed zones, hosts, services, data assets, external entities, business data flows, and directed trust relations.
-- `output/dfd/dfd_level_0.png` — manually produced Level-0 DFD.
-- `output/dfd/dfd_level_1.dot`, `.svg`, and `.png` — automated detailed Level-1 DFD.
-- `output/reachability/reachability_matrix.json` — complete directional matrix with policy basis, matching firewall rules, and destination services.
-- `output/reachability/reachability_acl_matrix.csv` — matrix of ACL-permitted ports.
-- `output/reachability/reachability_service_matrix.csv` — matrix filtered to actually exposed destination services.
-- `output/reachability/reachability_acl_detail.csv` — one permitted ACL tuple per row, including permitted ports for which the inventory lacks a service.
-- `output/reachability/declared_data_flow_checks.json` — conformance of each declared business flow with both reachability views.
+- `output/inventory/` contains the validation report, the inventory summary and the system graph export.
+- `output/dfd/dfd_level_0.png` is the manual high-level DFD.
+- `output/dfd/dfd_level_1.dot`, `.svg` and `.png` are generated from the graph model.
+- `output/reachability/` contains the reachability results:
+  - `reachability_acl_matrix.csv`: ports allowed by firewall rules or by the intra-zone assumption;
+  - `reachability_service_matrix.csv`: only ports where the destination actually exposes a matching service;
+  - `reachability_acl_detail.csv`: detailed rows with the matching firewall rule;
+  - `declared_data_flow_checks.json`: check of the ten declared data flows;
+  - `reachability_matrix.json`: complete machine-readable result.
 
-The Level-1 DFD represents the ten declared business data flows as solid blue arrows and the nine directed trust relations as dashed purple arrows. Firewall rules are intentionally not rendered as DFD flows: they are policy input for the reachability matrix. The matrix adds an `internet` pseudo-endpoint to represent Internet ingress and egress policy, is directional, does not create reverse paths from stateful replies, and keeps ACL reachability separate from service-aware reachability. See `assumptions.md` for the modelling assumptions, including default-deny inter-zone access and the SSH backup-flow inventory discrepancy.
+## Modelling choices
+
+The DFD uses solid blue arrows for declared data flows and dashed purple arrows for trust relations. Firewall rules are not drawn as data flows because they describe what is allowed by policy, not necessarily what the application actually does.
+
+The reachability matrix is directional. It uses an `internet` pseudo-endpoint because the firewall rules refer to the Internet zone even though there is no Internet host in the inventory. This makes it possible to represent inbound and outbound firewall policy without inventing a host.
+
+The main assumptions are in `assumptions.md`. The choice and justification of G1, G2 and G3 are in `security_goals.md`.
