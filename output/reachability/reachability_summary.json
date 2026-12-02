@@ -1,0 +1,9 @@
+{
+  "endpoint_count": 28,
+  "internal_host_count": 27,
+  "acl_reachable_direction_count": 303,
+  "service_reachable_edge_count": 279,
+  "declared_data_flow_count": 10,
+  "declared_data_flows_service_reachable": 7,
+  "declared_data_flows_acl_only": 3
+}

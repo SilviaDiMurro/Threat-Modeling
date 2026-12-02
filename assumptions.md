@@ -47,3 +47,17 @@ Mitigation M12 is labelled as removal of cached domain-admin credentials from H1
 A trust relation can be used only from `from_host` to `to_host`; it grants the declared privilege and must satisfy any stated `requires` condition. It is not automatically reversible and does not require an additional firewall rule unless later evidence says otherwise.
 
 **Rationale.** Trust relations model credentials, keys, or application-level authorization, which are distinct from ordinary network reachability.
+
+## A9 — Firewall conflict handling
+
+The supplied firewall rules have no explicit priority/order field and currently contain only `allow` actions. The reachability implementation evaluates rules directionally by source zone/host, destination zone/host, and port. If a later input contains both an `allow` and a `deny` matching the same tuple and port, a matching `deny` overrides the `allow` (fail closed).
+
+**Rationale.** There is no ordering semantics in the input from which a first-match policy could be inferred. Deny-overrides is conservative and has no effect on the supplied data.
+
+## A10 — Internet pseudo-endpoint in the reachability matrix
+
+The reachability matrix adds `internet` as a pseudo-endpoint, rather than treating it as an inventoried host. It supplies a row and column for firewall ingress and egress policy: the external DFD entities (`ext-customer`, `ext-partner`, and `ext-employee`) are mapped to this source only when checking their inbound declared data flows.
+
+`internet` has no declared services and is not a DFD process, data store, or attacker privilege state. It therefore creates no service-aware destination reachability by itself.
+
+**Rationale.** `network.zones` declares an Internet zone and the firewall rules use it, but `network.hosts` contains no Internet host. The pseudo-endpoint preserves those rules in a conventional rows-by-columns matrix without inventing a machine outside the inventory.

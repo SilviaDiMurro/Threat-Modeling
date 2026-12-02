@@ -1,0 +1,29 @@
+source \ destination,internet,H01,H02,H03,H04,H05,H06,H07,H08,H09,H10,H11,H12,H13,H14,H15,H16,H17,H18,H19,H20,H21,H22,H23,H24,H25,H26,H27
+internet,-,http:80; https:443,dns:53,smtp:25; https:443,https:443,ftp:21,http:80,-,-,-,-,-,-,-,-,-,-,-,-,-,-,-,-,-,-,-,-,-
+H01,-,-,dns:53,smtp:25; https:443,https:443,ftp:21,http:80,-,-,-,-,-,-,-,-,-,-,http:8080,-,-,mysql:3306,-,-,-,-,-,-,-
+H02,-,http:80; https:443,-,smtp:25; https:443,https:443,ftp:21,http:80,-,-,-,-,-,-,-,-,-,-,-,-,-,-,-,-,-,-,-,-,-
+H03,-,http:80; https:443,dns:53,-,https:443,ftp:21,http:80,-,-,-,-,-,-,ldap:389; netlogon:445; smb:445,-,-,-,-,-,-,-,-,-,-,-,-,-,-
+H04,-,http:80; https:443,dns:53,smtp:25; https:443,-,ftp:21,http:80,smb:445,rdp:3389,-,spooler:445,ssh:22,-,-,-,-,-,-,-,-,-,-,-,-,-,-,-,-
+H05,-,http:80; https:443,dns:53,smtp:25; https:443,https:443,-,http:80,-,-,-,-,-,-,-,-,-,-,-,-,-,-,-,-,-,-,-,-,-
+H06,-,http:80; https:443,dns:53,smtp:25; https:443,https:443,ftp:21,-,-,-,-,-,-,-,-,-,http:8090,-,-,-,-,-,-,-,-,-,-,-,-
+H07,-,http:80; https:443,-,https:443,https:443,-,http:80,-,rdp:3389,-,spooler:445,ssh:22,http:80,ldap:389; netlogon:445; smb:445,smb:445,http:8090,https:443,http:8080,-,-,-,-,-,-,-,-,ssh:22,-
+H08,-,http:80; https:443,-,https:443,https:443,-,http:80,smb:445,-,-,spooler:445,ssh:22,http:80,ldap:389; netlogon:445; smb:445,smb:445,http:8090,https:443,http:8080,-,-,-,-,-,-,-,-,ssh:22,-
+H09,-,http:80; https:443,-,https:443,https:443,-,http:80,smb:445,rdp:3389,-,spooler:445,ssh:22,http:80,ldap:389; netlogon:445; smb:445,smb:445,http:8090,https:443,http:8080,-,-,-,-,-,-,-,-,ssh:22,-
+H10,-,http:80; https:443,-,https:443,https:443,-,http:80,smb:445,rdp:3389,-,-,ssh:22,http:80,ldap:389; netlogon:445; smb:445,smb:445,http:8090,https:443,http:8080,-,-,-,-,-,-,-,-,ssh:22,-
+H11,-,http:80; https:443,-,https:443,https:443,-,http:80,smb:445,rdp:3389,-,spooler:445,-,http:80,ldap:389; netlogon:445; smb:445,smb:445,http:8090,https:443,http:8080,-,-,-,-,-,-,-,-,ssh:22,-
+H12,-,http:80; https:443,-,https:443,https:443,-,http:80,smb:445,rdp:3389,-,spooler:445,ssh:22,-,ldap:389; netlogon:445; smb:445,smb:445,http:8090,https:443,http:8080,-,-,-,-,-,-,-,-,ssh:22,-
+H13,-,-,-,-,-,-,-,-,rdp:3389,-,-,-,-,-,smb:445,http:8090,ssh:22; https:443,http:8080,ssh:22,logstash:5044,-,-,-,-,-,-,-,http:3000
+H14,-,-,-,-,-,-,-,-,-,-,-,-,-,ldap:389; netlogon:445; smb:445,-,http:8090,ssh:22; https:443,http:8080,ssh:22,logstash:5044,-,-,-,-,-,-,-,http:3000
+H15,-,-,-,-,-,-,-,-,-,-,-,-,-,ldap:389; netlogon:445; smb:445,smb:445,-,ssh:22; https:443,http:8080,ssh:22,logstash:5044,-,-,-,-,-,-,-,http:3000
+H16,-,-,-,-,-,-,-,-,-,-,-,-,-,ldap:389; netlogon:445; smb:445,smb:445,http:8090,-,http:8080,ssh:22,logstash:5044,-,-,-,-,-,-,-,http:3000
+H17,-,-,-,-,-,-,-,-,-,-,-,-,-,ldap:389; netlogon:445; smb:445,smb:445,http:8090,ssh:22; https:443,-,ssh:22,logstash:5044,mysql:3306,postgres:5432,-,-,-,-,-,http:3000
+H18,-,-,-,-,-,-,-,-,-,-,-,-,-,ldap:389; netlogon:445; smb:445,smb:445,http:8090,ssh:22; https:443,http:8080,-,logstash:5044,-,-,-,-,-,-,-,http:3000
+H19,-,-,-,-,-,-,-,-,-,-,-,-,-,ldap:389; netlogon:445; smb:445,smb:445,http:8090,ssh:22; https:443,http:8080,ssh:22,-,-,-,-,-,-,-,-,http:3000
+H20,-,-,-,-,-,-,-,-,-,-,-,-,-,-,-,-,-,-,-,-,-,postgres:5432,postgres:5432,-,-,-,-,-
+H21,-,-,-,-,-,-,-,-,-,-,-,-,-,-,-,-,-,-,-,-,mysql:3306,-,postgres:5432,-,-,-,-,-
+H22,-,-,-,-,-,-,-,-,-,-,-,-,-,-,-,-,-,-,-,-,mysql:3306,postgres:5432,-,-,-,-,-,-
+H23,-,http:80,-,-,-,-,http:80,-,-,-,-,-,-,-,-,-,ssh:22; https:443,-,-,-,-,-,-,-,http:80,ssh:22,-,-
+H24,-,http:80,-,-,-,-,http:80,-,-,-,-,-,-,-,-,-,ssh:22; https:443,-,-,-,-,-,-,http:8080,-,ssh:22,-,-
+H25,-,http:80,-,-,-,-,http:80,-,-,-,-,-,-,-,-,-,ssh:22; https:443,-,-,-,-,-,-,http:8080,http:80,-,-,-
+H26,-,-,-,-,-,-,-,smb:445,rdp:3389,-,spooler:445,ssh:22,-,-,-,-,ssh:22; https:443,-,ssh:22,-,mysql:3306,postgres:5432,postgres:5432,-,-,ssh:22,-,http:3000
+H27,-,-,-,-,-,-,-,smb:445,rdp:3389,-,spooler:445,ssh:22,-,-,-,-,ssh:22; https:443,-,ssh:22,-,mysql:3306,postgres:5432,postgres:5432,-,-,ssh:22,ssh:22,-

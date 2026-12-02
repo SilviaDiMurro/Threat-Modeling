@@ -1,0 +1,72 @@
+digraph dfd_level_1 {
+  graph [rankdir=LR, splines=polyline, pad=0.35, nodesep=0.55, ranksep=1.2, bgcolor=white, fontname=Helvetica, label="ACME Retail Ltd - hw network \u2014 Level-1 Data Flow Diagram", labelloc=t, fontsize=24];
+  node [fontname=Helvetica, fontsize=10, margin=0.14];
+  edge [fontname=Helvetica, fontsize=9];
+  "external:ext-customer" [label="External customer (ext-customer)", shape=box, style=filled, fillcolor="#d9edf7", color="#31708f"];
+  "external:ext-employee" [label="Remote employee (ext-employee)", shape=box, style=filled, fillcolor="#d9edf7", color="#31708f"];
+  "external:ext-partner" [label="External partner (ext-partner)", shape=box, style=filled, fillcolor="#d9edf7", color="#31708f"];
+  subgraph cluster_dmz {
+    label="DMZ"; color="#4e79a7"; style="rounded,dashed"; penwidth=1.4; fontsize=16; fontname=Helvetica;
+    "host:H01" [label="web-shop (H01)\nPublic e-commerce front end\nservices: http:80, https:443", shape=box, style="rounded,filled", fillcolor="#e2f0d9", color="#548235"];
+    "host:H02" [label="dns (H02)\nPublic DNS\nservices: dns:53", shape=box, style="rounded,filled", fillcolor="#e2f0d9", color="#548235"];
+    "host:H03" [label="mail-gw (H03)\nMail gateway\nservices: https:443, smtp:25", shape=box, style="rounded,filled", fillcolor="#e2f0d9", color="#548235"];
+    "host:H04" [label="vpn-gw (H04)\nRemote-access VPN\nservices: https:443", shape=box, style="rounded,filled", fillcolor="#e2f0d9", color="#548235"];
+    "host:H05" [label="ftp-partners (H05)\nPartner file exchange\nservices: ftp:21", shape=box, style="rounded,filled", fillcolor="#e2f0d9", color="#548235"];
+    "host:H06" [label="reverse-proxy (H06)\nReverse proxy for intranet apps\nservices: http:80", shape=box, style="rounded,filled", fillcolor="#e2f0d9", color="#548235"];
+  }
+  subgraph cluster_corp_lan {
+    label="Corporate LAN"; color="#59a14f"; style="rounded,dashed"; penwidth=1.4; fontsize=16; fontname=Helvetica;
+    "host:H07" [label="ws-reception (H07)\nCorporate endpoint\nservices: smb:445", shape=box, style="rounded,filled", fillcolor="#e2f0d9", color="#548235"];
+    "host:H08" [label="ws-finance (H08)\nCorporate endpoint\nservices: rdp:3389", shape=box, style="rounded,filled", fillcolor="#e2f0d9", color="#548235"];
+    "host:H09" [label="ws-engineer (H09)\nCorporate endpoint\nservices: polkit:0 (local)", shape=box, style="rounded,filled", fillcolor="#e2f0d9", color="#548235"];
+    "host:H10" [label="ws-hr (H10)\nCorporate endpoint\nservices: spooler:445", shape=box, style="rounded,filled", fillcolor="#e2f0d9", color="#548235"];
+    "host:H11" [label="ws-admin (H11)\nCorporate endpoint\nservices: ssh:22, sudo:0 (local)", shape=box, style="rounded,filled", fillcolor="#e2f0d9", color="#548235"];
+    "host:H12" [label="printer-floor2 (H12)\nCorporate endpoint\nservices: http:80", shape=box, style="rounded,filled", fillcolor="#e2f0d9", color="#548235"];
+  }
+  subgraph cluster_server_lan {
+    label="Server LAN"; color="#f28e2b"; style="rounded,dashed"; penwidth=1.4; fontsize=16; fontname=Helvetica;
+    "host:H13" [label="dc01 (H13)\nDomain controller\nservices: ldap:389, netlogon:445, smb:445", shape=box, style="rounded,filled", fillcolor="#e2f0d9", color="#548235"];
+    "host:H14" [label="fileserver (H14)\nFile server\nservices: smb:445", shape=box, style="rounded,filled", fillcolor="#e2f0d9", color="#548235"];
+    "host:H15" [label="wiki (H15)\nIntranet wiki\nservices: http:8090", shape=box, style="rounded,filled", fillcolor="#e2f0d9", color="#548235"];
+    "host:H16" [label="gitlab (H16)\nSource code and CI\nservices: https:443, ssh:22", shape=box, style="rounded,filled", fillcolor="#e2f0d9", color="#548235"];
+    "host:H17" [label="app-server (H17)\nBusiness application backend\nservices: http:8080", shape=box, style="rounded,filled", fillcolor="#e2f0d9", color="#548235"];
+    "host:H18" [label="backup (H18)\nBackup server\nservices: kernel:0 (local), ssh:22", shape=box, style="rounded,filled", fillcolor="#e2f0d9", color="#548235"];
+    "host:H19" [label="log-server (H19)\nCentral logging\nservices: logstash:5044", shape=box, style="rounded,filled", fillcolor="#e2f0d9", color="#548235"];
+  }
+  subgraph cluster_db_zone {
+    label="Database zone"; color="#e15759"; style="rounded,dashed"; penwidth=1.4; fontsize=16; fontname=Helvetica;
+    "host:H20" [label="db-customers (H20)\nCustomer database\nservices: kernel:0 (local), mysql:3306", shape=cylinder, style=filled, fillcolor="#fff2cc", color="#a66f00"];
+    "host:H21" [label="db-finance (H21)\nFinance database\nservices: polkit:0 (local), postgres:5432", shape=cylinder, style=filled, fillcolor="#fff2cc", color="#a66f00"];
+    "host:H22" [label="db-hr (H22)\nHR database (fully patched)\nservices: postgres:5432", shape=cylinder, style=filled, fillcolor="#fff2cc", color="#a66f00"];
+  }
+  subgraph cluster_dev_lan {
+    label="Development LAN"; color="#b07aa1"; style="rounded,dashed"; penwidth=1.4; fontsize=16; fontname=Helvetica;
+    "host:H23" [label="dev-ws1 (H23)\nDeveloper workstation\nservices: http:8080", shape=box, style="rounded,filled", fillcolor="#e2f0d9", color="#548235"];
+    "host:H24" [label="test-cms (H24)\nTest CMS\nservices: http:80", shape=box, style="rounded,filled", fillcolor="#e2f0d9", color="#548235"];
+    "host:H25" [label="ci-runner (H25)\nCI runner\nservices: ssh:22, sudo:0 (local)", shape=box, style="rounded,filled", fillcolor="#e2f0d9", color="#548235"];
+  }
+  subgraph cluster_mgmt {
+    label="Management zone"; color="#76b7b2"; style="rounded,dashed"; penwidth=1.4; fontsize=16; fontname=Helvetica;
+    "host:H26" [label="jump-host (H26)\nAdministrative jump host\nservices: ssh:22", shape=box, style="rounded,filled", fillcolor="#e2f0d9", color="#548235"];
+    "host:H27" [label="monitoring (H27)\nMonitoring\nservices: http:3000", shape=box, style="rounded,filled", fillcolor="#e2f0d9", color="#548235"];
+  }
+  "external:ext-customer" -> "host:H01" [label="F1: HTTPS \u2014 orders", color="#1f5a96", fontcolor="#1f5a96", penwidth=1.8];
+  "host:H19" -> "host:H27" [label="F10: HTTP \u2014 metrics", color="#1f5a96", fontcolor="#1f5a96", penwidth=1.8];
+  "host:H01" -> "host:H17" [label="F2: HTTP \u2014 order-requests", color="#1f5a96", fontcolor="#1f5a96", penwidth=1.8];
+  "host:H17" -> "host:H20" [label="F3: MySQL \u2014 customer-records", color="#1f5a96", fontcolor="#1f5a96", penwidth=1.8];
+  "host:H17" -> "host:H21" [label="F4: PostgreSQL \u2014 invoices", color="#1f5a96", fontcolor="#1f5a96", penwidth=1.8];
+  "host:H18" -> "host:H20" [label="F5: SSH \u2014 db-backup", color="#1f5a96", fontcolor="#1f5a96", penwidth=1.8];
+  "host:H18" -> "host:H21" [label="F6: SSH \u2014 db-backup", color="#1f5a96", fontcolor="#1f5a96", penwidth=1.8];
+  "host:H18" -> "host:H22" [label="F7: SSH \u2014 db-backup", color="#1f5a96", fontcolor="#1f5a96", penwidth=1.8];
+  "external:ext-partner" -> "host:H05" [label="F8: FTP \u2014 partner-files", color="#1f5a96", fontcolor="#1f5a96", penwidth=1.8];
+  "external:ext-employee" -> "host:H04" [label="F9: HTTPS \u2014 vpn-session", color="#1f5a96", fontcolor="#1f5a96", penwidth=1.8];
+  "host:H26" -> "host:H18" [label="T1: ssh-key \u2192 user", color="#8e44ad", fontcolor="#8e44ad", style=dashed, penwidth=1.2, constraint=false];
+  "host:H26" -> "host:H20" [label="T2: ssh-key \u2192 user", color="#8e44ad", fontcolor="#8e44ad", style=dashed, penwidth=1.2, constraint=false];
+  "host:H18" -> "host:H21" [label="T3: backup-agent-credentials \u2192 user", color="#8e44ad", fontcolor="#8e44ad", style=dashed, penwidth=1.2, constraint=false];
+  "host:H16" -> "host:H17" [label="T4: ci-deploy-key \u2192 user", color="#8e44ad", fontcolor="#8e44ad", style=dashed, penwidth=1.2, constraint=false];
+  "host:H25" -> "host:H16" [label="T5: runner-token \u2192 user", color="#8e44ad", fontcolor="#8e44ad", style=dashed, penwidth=1.2, constraint=false];
+  "host:H11" -> "host:H13" [label="T6: cached-domain-admin-credentials \u2192 root", color="#8e44ad", fontcolor="#8e44ad", style=dashed, penwidth=1.2, constraint=false];
+  "host:H13" -> "host:H14" [label="T7: domain-admin \u2192 root", color="#8e44ad", fontcolor="#8e44ad", style=dashed, penwidth=1.2, constraint=false];
+  "host:H13" -> "host:H26" [label="T8: domain-admin \u2192 root", color="#8e44ad", fontcolor="#8e44ad", style=dashed, penwidth=1.2, constraint=false];
+  "host:H17" -> "host:H20" [label="T9: db-credentials-in-config \u2192 user", color="#8e44ad", fontcolor="#8e44ad", style=dashed, penwidth=1.2, constraint=false];
+}

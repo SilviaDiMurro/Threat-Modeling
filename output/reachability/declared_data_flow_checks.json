@@ -1,0 +1,171 @@
+[
+  {
+    "id": "F1",
+    "declared_source": "ext-customer",
+    "matrix_source": "internet",
+    "destination": "H01",
+    "protocol": "HTTPS",
+    "data": "orders",
+    "acl_reachable": true,
+    "service_reachable": true,
+    "reachable_services": [
+      {
+        "name": "https",
+        "product": "Apache httpd",
+        "version": "2.4.49",
+        "port": 443
+      }
+    ],
+    "note": null
+  },
+  {
+    "id": "F2",
+    "declared_source": "H01",
+    "matrix_source": "H01",
+    "destination": "H17",
+    "protocol": "HTTP",
+    "data": "order-requests",
+    "acl_reachable": true,
+    "service_reachable": true,
+    "reachable_services": [
+      {
+        "name": "http",
+        "product": "Apache Struts",
+        "version": "2.3.31",
+        "port": 8080
+      }
+    ],
+    "note": null
+  },
+  {
+    "id": "F3",
+    "declared_source": "H17",
+    "matrix_source": "H17",
+    "destination": "H20",
+    "protocol": "MySQL",
+    "data": "customer-records",
+    "acl_reachable": true,
+    "service_reachable": true,
+    "reachable_services": [
+      {
+        "name": "mysql",
+        "product": "MySQL",
+        "version": "5.5.22",
+        "port": 3306
+      }
+    ],
+    "note": null
+  },
+  {
+    "id": "F4",
+    "declared_source": "H17",
+    "matrix_source": "H17",
+    "destination": "H21",
+    "protocol": "PostgreSQL",
+    "data": "invoices",
+    "acl_reachable": true,
+    "service_reachable": true,
+    "reachable_services": [
+      {
+        "name": "postgres",
+        "product": "PostgreSQL",
+        "version": "12.9",
+        "port": 5432
+      }
+    ],
+    "note": null
+  },
+  {
+    "id": "F5",
+    "declared_source": "H18",
+    "matrix_source": "H18",
+    "destination": "H20",
+    "protocol": "SSH",
+    "data": "db-backup",
+    "acl_reachable": true,
+    "service_reachable": false,
+    "reachable_services": [],
+    "note": "declared flow is allowed but its destination lacks a matching exposed service"
+  },
+  {
+    "id": "F6",
+    "declared_source": "H18",
+    "matrix_source": "H18",
+    "destination": "H21",
+    "protocol": "SSH",
+    "data": "db-backup",
+    "acl_reachable": true,
+    "service_reachable": false,
+    "reachable_services": [],
+    "note": "declared flow is allowed but its destination lacks a matching exposed service"
+  },
+  {
+    "id": "F7",
+    "declared_source": "H18",
+    "matrix_source": "H18",
+    "destination": "H22",
+    "protocol": "SSH",
+    "data": "db-backup",
+    "acl_reachable": true,
+    "service_reachable": false,
+    "reachable_services": [],
+    "note": "declared flow is allowed but its destination lacks a matching exposed service"
+  },
+  {
+    "id": "F8",
+    "declared_source": "ext-partner",
+    "matrix_source": "internet",
+    "destination": "H05",
+    "protocol": "FTP",
+    "data": "partner-files",
+    "acl_reachable": true,
+    "service_reachable": true,
+    "reachable_services": [
+      {
+        "name": "ftp",
+        "product": "vsftpd",
+        "version": "2.3.4",
+        "port": 21
+      }
+    ],
+    "note": null
+  },
+  {
+    "id": "F9",
+    "declared_source": "ext-employee",
+    "matrix_source": "internet",
+    "destination": "H04",
+    "protocol": "HTTPS",
+    "data": "vpn-session",
+    "acl_reachable": true,
+    "service_reachable": true,
+    "reachable_services": [
+      {
+        "name": "https",
+        "product": "Pulse Connect Secure",
+        "version": "9.0R3",
+        "port": 443
+      }
+    ],
+    "note": null
+  },
+  {
+    "id": "F10",
+    "declared_source": "H19",
+    "matrix_source": "H19",
+    "destination": "H27",
+    "protocol": "HTTP",
+    "data": "metrics",
+    "acl_reachable": true,
+    "service_reachable": true,
+    "reachable_services": [
+      {
+        "name": "http",
+        "product": "Grafana",
+        "version": "8.3.0",
+        "port": 3000
+      }
+    ],
+    "note": null
+  }
+]
