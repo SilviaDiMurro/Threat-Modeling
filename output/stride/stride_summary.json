@@ -1,0 +1,39 @@
+{
+  "network_name": "ACME Retail Ltd - hw network",
+  "total_feasible_threats": 137,
+  "total_excluded_checks": 56,
+  "covered_dfd_elements": 36,
+  "by_stride_category": {
+    "Spoofing": 15,
+    "Tampering": 22,
+    "Repudiation": 17,
+    "Information Disclosure": 29,
+    "Denial of Service": 33,
+    "Elevation of Privilege": 21
+  },
+  "by_element_type": {
+    "data_flow": 17,
+    "data_store": 15,
+    "external_entity": 6,
+    "process": 99
+  },
+  "by_severity": {
+    "Critical": 18,
+    "High": 54,
+    "Medium": 32,
+    "Low": 33
+  },
+  "by_zone": {
+    "corp-lan": 20,
+    "db-zone": 15,
+    "dev-lan": 11,
+    "dmz": 23,
+    "dmz->server-lan": 3,
+    "internet": 6,
+    "internet->dmz": 5,
+    "mgmt": 7,
+    "server-lan": 38,
+    "server-lan->db-zone": 6,
+    "server-lan->mgmt": 3
+  }
+}
