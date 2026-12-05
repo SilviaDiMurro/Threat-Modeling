@@ -6,13 +6,16 @@ Task 1 is complete: the project validates the network inventory, builds a system
 
 Task 2 is complete: the project automatically enumerates feasible STRIDE threats per DFD element, filters out non-occurring threats, and exports the threat table and summary.
 
+Task 3 is complete: the project maps CVEs and non-CVE misconfigurations through NVD, CAPEC, and ATT&CK Enterprise, tags mapped techniques with STRIDE, explicitly tracks unmapped entries, and generates the ATT&CK tactic heatmap.
+
+
 ## Requirements
 
 ```bash
 python3 -m pip install -r requirements.txt
 ```
 
-The only Python dependency is NetworkX. On macOS, the Level-1 DFD script uses the built-in `sips` command to turn the SVG into a PNG.
+The Python dependencies are NetworkX and Matplotlib (used for the Task 3 ATT&CK tactic heatmap). On macOS, the Level-1 DFD script uses the built-in `sips` command to turn the SVG into a PNG.
 
 ## How to run it
 
@@ -34,6 +37,9 @@ python3 script/reachability.py network.json
 # Enumerate feasible STRIDE threats per DFD element (Task 2).
 python3 script/stride.py network.json
 
+# Map CVEs and misconfigurations to CWE, CAPEC, ATT&CK, and STRIDE (Task 3).
+python3 script/mapper.py network.json
+
 # Run the tests.
 python3 -m unittest discover -s test -v
 ```
@@ -53,6 +59,11 @@ python3 -m unittest discover -s test -v
   - `threat_table.csv`: feasible threats per DFD element with STRIDE category, violated property, description, trust boundary crossed, severity and evidence;
   - `threat_table.json`: full machine-readable results including the logged non-feasible exclusions;
   - `stride_summary.json`: threat counts by STRIDE category, element type, severity and zone.
+- `output/mapper/` contains the Task 3 attack-library mapping results:
+  - `mapping_table.csv` and `mapping_table.json`: full per-host vulnerability and misconfiguration mapping (`CVE -> CWE -> CAPEC -> ATT&CK -> Tactic` plus STRIDE tags and explicit unmapped reasons);
+  - `cve_summary.csv`: summary across the 22 unique CVEs and 2 misconfigurations (`MC1`, `MC2`);
+  - `mapper_summary.json`: pinned library versions, hop-by-hop coverage counts, and ATT&CK v20.0 tactic counts;
+  - `attack_heatmap.png`: ATT&CK Enterprise v20.0 tactic heatmap (Reconnaissance through Impact) by network-wide totals and zone.
 
 ## Modelling choices
 
@@ -63,3 +74,5 @@ The reachability matrix is directional. It uses an `internet` pseudo-endpoint be
 The main assumptions are in `assumptions.md`. The choice and justification of G1, G2 and G3 are in `security_goals.md`.
 
 For Task 2, threat elicitation follows STRIDE-per-element filtered by real network feasibility: threats that cannot occur in the network (such as exploits on unreachable hosts, remote attacks on local `port 0` services, CVE exploits on fully patched hosts, passive sniffing on HTTPS flows, and active SSH threats on unresolved backup flows `F5`–`F7`) are excluded and logged.
+
+For Task 3, vulnerability-to-attack mapping follows the strict cross-reference chain CVE -> CWE (NVD API v2.0) -> CAPEC (v3.9, 2023-01-24) -> ATT&CK Technique -> Tactic (Enterprise v20.0, 15 tactics) using locally cached libraries in data/libraries/. Unmapped CVEs are explicitly retained with their failure stage and reason rather than dropped, while non-CVE misconfigurations (MC1, MC2) are mapped directly via CAPEC.

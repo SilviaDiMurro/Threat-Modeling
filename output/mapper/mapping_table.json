@@ -1,0 +1,1299 @@
+[
+  {
+    "host_id": "H01",
+    "host_name": "web-shop",
+    "zone": "dmz",
+    "criticality": 4,
+    "service": "https",
+    "port": 443,
+    "exposure": "network",
+    "vuln_id": "CVE-2021-41773",
+    "entry_type": "cve",
+    "cwe_ids": [
+      "CWE-22"
+    ],
+    "capec_ids": [
+      "CAPEC-126",
+      "CAPEC-64",
+      "CAPEC-76",
+      "CAPEC-78",
+      "CAPEC-79"
+    ],
+    "attack_techniques": [],
+    "attack_tactics": [],
+    "stride_tags": [],
+    "violated_properties": [],
+    "mapping_status": "unmapped",
+    "failure_stage": "hop3_capec_attack",
+    "unmapped_reason": "Linked CAPEC patterns (5: CAPEC-126, CAPEC-64, CAPEC-76, CAPEC-78, CAPEC-79) have no ATT&CK Taxonomy_Mapping in CAPEC v3.9",
+    "cvss_version": "3.1",
+    "cvss_score": 9.8,
+    "cvss_severity": "CRITICAL",
+    "cvss_vector": "CVSS:3.1/AV:N/AC:L/PR:N/UI:N/S:U/C:H/I:H/A:H",
+    "in_cisa_kev": true
+  },
+  {
+    "host_id": "H03",
+    "host_name": "mail-gw",
+    "zone": "dmz",
+    "criticality": 3,
+    "service": "https",
+    "port": 443,
+    "exposure": "network",
+    "vuln_id": "CVE-2021-26855",
+    "entry_type": "cve",
+    "cwe_ids": [
+      "CWE-918"
+    ],
+    "capec_ids": [
+      "CAPEC-664"
+    ],
+    "attack_techniques": [],
+    "attack_tactics": [],
+    "stride_tags": [],
+    "violated_properties": [],
+    "mapping_status": "unmapped",
+    "failure_stage": "hop3_capec_attack",
+    "unmapped_reason": "Linked CAPEC patterns (1: CAPEC-664) have no ATT&CK Taxonomy_Mapping in CAPEC v3.9",
+    "cvss_version": "3.1",
+    "cvss_score": 9.1,
+    "cvss_severity": "CRITICAL",
+    "cvss_vector": "CVSS:3.1/AV:N/AC:L/PR:N/UI:N/S:U/C:H/I:H/A:N",
+    "in_cisa_kev": true
+  },
+  {
+    "host_id": "H04",
+    "host_name": "vpn-gw",
+    "zone": "dmz",
+    "criticality": 4,
+    "service": "https",
+    "port": 443,
+    "exposure": "network",
+    "vuln_id": "CVE-2019-11510",
+    "entry_type": "cve",
+    "cwe_ids": [
+      "CWE-22"
+    ],
+    "capec_ids": [
+      "CAPEC-126",
+      "CAPEC-64",
+      "CAPEC-76",
+      "CAPEC-78",
+      "CAPEC-79"
+    ],
+    "attack_techniques": [],
+    "attack_tactics": [],
+    "stride_tags": [],
+    "violated_properties": [],
+    "mapping_status": "unmapped",
+    "failure_stage": "hop3_capec_attack",
+    "unmapped_reason": "Linked CAPEC patterns (5: CAPEC-126, CAPEC-64, CAPEC-76, CAPEC-78, CAPEC-79) have no ATT&CK Taxonomy_Mapping in CAPEC v3.9",
+    "cvss_version": "3.1",
+    "cvss_score": 10.0,
+    "cvss_severity": "CRITICAL",
+    "cvss_vector": "CVSS:3.1/AV:N/AC:L/PR:N/UI:N/S:C/C:H/I:H/A:H",
+    "in_cisa_kev": true
+  },
+  {
+    "host_id": "H05",
+    "host_name": "ftp-partners",
+    "zone": "dmz",
+    "criticality": 1,
+    "service": "ftp",
+    "port": 21,
+    "exposure": "network",
+    "vuln_id": "CVE-2011-2523",
+    "entry_type": "cve",
+    "cwe_ids": [
+      "CWE-78"
+    ],
+    "capec_ids": [
+      "CAPEC-108",
+      "CAPEC-15",
+      "CAPEC-43",
+      "CAPEC-6",
+      "CAPEC-88"
+    ],
+    "attack_techniques": [],
+    "attack_tactics": [],
+    "stride_tags": [],
+    "violated_properties": [],
+    "mapping_status": "unmapped",
+    "failure_stage": "hop3_capec_attack",
+    "unmapped_reason": "Linked CAPEC patterns (5: CAPEC-108, CAPEC-15, CAPEC-43, CAPEC-6, CAPEC-88) have no ATT&CK Taxonomy_Mapping in CAPEC v3.9",
+    "cvss_version": "3.1",
+    "cvss_score": 9.8,
+    "cvss_severity": "CRITICAL",
+    "cvss_vector": "CVSS:3.1/AV:N/AC:L/PR:N/UI:N/S:U/C:H/I:H/A:H",
+    "in_cisa_kev": false
+  },
+  {
+    "host_id": "H07",
+    "host_name": "ws-reception",
+    "zone": "corp-lan",
+    "criticality": 1,
+    "service": "smb",
+    "port": 445,
+    "exposure": "network",
+    "vuln_id": "CVE-2017-0144",
+    "entry_type": "cve",
+    "cwe_ids": [
+      "NVD-CWE-noinfo"
+    ],
+    "capec_ids": [],
+    "attack_techniques": [],
+    "attack_tactics": [],
+    "stride_tags": [],
+    "violated_properties": [],
+    "mapping_status": "unmapped",
+    "failure_stage": "hop1_nvd_cwe",
+    "unmapped_reason": "NVD reports NVD-CWE-noinfo instead of a concrete CWE ID",
+    "cvss_version": "3.1",
+    "cvss_score": 8.8,
+    "cvss_severity": "HIGH",
+    "cvss_vector": "CVSS:3.1/AV:N/AC:L/PR:L/UI:N/S:U/C:H/I:H/A:H",
+    "in_cisa_kev": true
+  },
+  {
+    "host_id": "H08",
+    "host_name": "ws-finance",
+    "zone": "corp-lan",
+    "criticality": 3,
+    "service": "rdp",
+    "port": 3389,
+    "exposure": "network",
+    "vuln_id": "CVE-2019-0708",
+    "entry_type": "cve",
+    "cwe_ids": [
+      "CWE-416"
+    ],
+    "capec_ids": [],
+    "attack_techniques": [],
+    "attack_tactics": [],
+    "stride_tags": [],
+    "violated_properties": [],
+    "mapping_status": "unmapped",
+    "failure_stage": "hop2_cwe_capec",
+    "unmapped_reason": "No CAPEC v3.9 pattern has Related_Weakness for CWE-416",
+    "cvss_version": "3.1",
+    "cvss_score": 9.8,
+    "cvss_severity": "CRITICAL",
+    "cvss_vector": "CVSS:3.1/AV:N/AC:L/PR:N/UI:N/S:U/C:H/I:H/A:H",
+    "in_cisa_kev": true
+  },
+  {
+    "host_id": "H09",
+    "host_name": "ws-engineer",
+    "zone": "corp-lan",
+    "criticality": 1,
+    "service": "polkit",
+    "port": 0,
+    "exposure": "local",
+    "vuln_id": "CVE-2021-4034",
+    "entry_type": "cve",
+    "cwe_ids": [
+      "CWE-787",
+      "CWE-125"
+    ],
+    "capec_ids": [
+      "CAPEC-540"
+    ],
+    "attack_techniques": [],
+    "attack_tactics": [],
+    "stride_tags": [],
+    "violated_properties": [],
+    "mapping_status": "unmapped",
+    "failure_stage": "hop3_capec_attack",
+    "unmapped_reason": "Linked CAPEC patterns (1: CAPEC-540) have no ATT&CK Taxonomy_Mapping in CAPEC v3.9",
+    "cvss_version": "3.1",
+    "cvss_score": 7.8,
+    "cvss_severity": "HIGH",
+    "cvss_vector": "CVSS:3.1/AV:L/AC:L/PR:L/UI:N/S:U/C:H/I:H/A:H",
+    "in_cisa_kev": true
+  },
+  {
+    "host_id": "H10",
+    "host_name": "ws-hr",
+    "zone": "corp-lan",
+    "criticality": 3,
+    "service": "spooler",
+    "port": 445,
+    "exposure": "network",
+    "vuln_id": "CVE-2021-34527",
+    "entry_type": "cve",
+    "cwe_ids": [
+      "NVD-CWE-noinfo"
+    ],
+    "capec_ids": [],
+    "attack_techniques": [],
+    "attack_tactics": [],
+    "stride_tags": [],
+    "violated_properties": [],
+    "mapping_status": "unmapped",
+    "failure_stage": "hop1_nvd_cwe",
+    "unmapped_reason": "NVD reports NVD-CWE-noinfo instead of a concrete CWE ID",
+    "cvss_version": "3.1",
+    "cvss_score": 8.8,
+    "cvss_severity": "HIGH",
+    "cvss_vector": "CVSS:3.1/AV:N/AC:L/PR:L/UI:N/S:U/C:H/I:H/A:H",
+    "in_cisa_kev": true
+  },
+  {
+    "host_id": "H11",
+    "host_name": "ws-admin",
+    "zone": "corp-lan",
+    "criticality": 4,
+    "service": "sudo",
+    "port": 0,
+    "exposure": "local",
+    "vuln_id": "CVE-2021-3156",
+    "entry_type": "cve",
+    "cwe_ids": [
+      "CWE-193"
+    ],
+    "capec_ids": [],
+    "attack_techniques": [],
+    "attack_tactics": [],
+    "stride_tags": [],
+    "violated_properties": [],
+    "mapping_status": "unmapped",
+    "failure_stage": "hop2_cwe_capec",
+    "unmapped_reason": "No CAPEC v3.9 pattern has Related_Weakness for CWE-193",
+    "cvss_version": "3.1",
+    "cvss_score": 7.8,
+    "cvss_severity": "HIGH",
+    "cvss_vector": "CVSS:3.1/AV:L/AC:L/PR:L/UI:N/S:U/C:H/I:H/A:H",
+    "in_cisa_kev": true
+  },
+  {
+    "host_id": "H12",
+    "host_name": "printer-floor2",
+    "zone": "corp-lan",
+    "criticality": 1,
+    "service": "http",
+    "port": 80,
+    "exposure": "network",
+    "vuln_id": "MC1",
+    "entry_type": "misconfiguration",
+    "cwe_ids": [],
+    "capec_ids": [
+      "CAPEC-70"
+    ],
+    "attack_techniques": [
+      {
+        "id": "T1078.001",
+        "name": "Default Accounts",
+        "tactics": [
+          "Initial Access",
+          "Persistence",
+          "Privilege Escalation",
+          "Stealth"
+        ],
+        "primary_stride": "Spoofing",
+        "violated_property": "Authentication"
+      }
+    ],
+    "attack_tactics": [
+      "Initial Access",
+      "Persistence",
+      "Privilege Escalation",
+      "Stealth"
+    ],
+    "stride_tags": [
+      "Spoofing"
+    ],
+    "violated_properties": [
+      "Authentication"
+    ],
+    "mapping_status": "mapped_via_capec",
+    "failure_stage": "",
+    "unmapped_reason": "",
+    "cvss_version": "",
+    "cvss_score": null,
+    "cvss_severity": "",
+    "cvss_vector": "",
+    "in_cisa_kev": false
+  },
+  {
+    "host_id": "H13",
+    "host_name": "dc01",
+    "zone": "server-lan",
+    "criticality": 5,
+    "service": "netlogon",
+    "port": 445,
+    "exposure": "network",
+    "vuln_id": "CVE-2020-1472",
+    "entry_type": "cve",
+    "cwe_ids": [
+      "NVD-CWE-noinfo"
+    ],
+    "capec_ids": [],
+    "attack_techniques": [],
+    "attack_tactics": [],
+    "stride_tags": [],
+    "violated_properties": [],
+    "mapping_status": "unmapped",
+    "failure_stage": "hop1_nvd_cwe",
+    "unmapped_reason": "NVD reports NVD-CWE-noinfo instead of a concrete CWE ID",
+    "cvss_version": "3.1",
+    "cvss_score": 5.5,
+    "cvss_severity": "MEDIUM",
+    "cvss_vector": "CVSS:3.1/AV:L/AC:L/PR:L/UI:N/S:U/C:H/I:N/A:N",
+    "in_cisa_kev": true
+  },
+  {
+    "host_id": "H14",
+    "host_name": "fileserver",
+    "zone": "server-lan",
+    "criticality": 3,
+    "service": "smb",
+    "port": 445,
+    "exposure": "network",
+    "vuln_id": "CVE-2017-7494",
+    "entry_type": "cve",
+    "cwe_ids": [
+      "CWE-94"
+    ],
+    "capec_ids": [
+      "CAPEC-242",
+      "CAPEC-35",
+      "CAPEC-77"
+    ],
+    "attack_techniques": [
+      {
+        "id": "T1027.006",
+        "name": "HTML Smuggling",
+        "tactics": [
+          "Stealth"
+        ],
+        "primary_stride": "Repudiation",
+        "violated_property": "Non-Repudiation"
+      },
+      {
+        "id": "T1027.009",
+        "name": "Embedded Payloads",
+        "tactics": [
+          "Stealth"
+        ],
+        "primary_stride": "Repudiation",
+        "violated_property": "Non-Repudiation"
+      },
+      {
+        "id": "T1564.009",
+        "name": "Resource Forking",
+        "tactics": [
+          "Stealth"
+        ],
+        "primary_stride": "Repudiation",
+        "violated_property": "Non-Repudiation"
+      }
+    ],
+    "attack_tactics": [
+      "Stealth"
+    ],
+    "stride_tags": [
+      "Repudiation"
+    ],
+    "violated_properties": [
+      "Non-Repudiation"
+    ],
+    "mapping_status": "mapped",
+    "failure_stage": "",
+    "unmapped_reason": "",
+    "cvss_version": "3.1",
+    "cvss_score": 9.8,
+    "cvss_severity": "CRITICAL",
+    "cvss_vector": "CVSS:3.1/AV:N/AC:L/PR:N/UI:N/S:U/C:H/I:H/A:H",
+    "in_cisa_kev": true
+  },
+  {
+    "host_id": "H15",
+    "host_name": "wiki",
+    "zone": "server-lan",
+    "criticality": 2,
+    "service": "http",
+    "port": 8090,
+    "exposure": "network",
+    "vuln_id": "CVE-2022-26134",
+    "entry_type": "cve",
+    "cwe_ids": [
+      "CWE-917"
+    ],
+    "capec_ids": [],
+    "attack_techniques": [],
+    "attack_tactics": [],
+    "stride_tags": [],
+    "violated_properties": [],
+    "mapping_status": "unmapped",
+    "failure_stage": "hop2_cwe_capec",
+    "unmapped_reason": "No CAPEC v3.9 pattern has Related_Weakness for CWE-917",
+    "cvss_version": "3.1",
+    "cvss_score": 9.8,
+    "cvss_severity": "CRITICAL",
+    "cvss_vector": "CVSS:3.1/AV:N/AC:L/PR:N/UI:N/S:U/C:H/I:H/A:H",
+    "in_cisa_kev": true
+  },
+  {
+    "host_id": "H16",
+    "host_name": "gitlab",
+    "zone": "server-lan",
+    "criticality": 4,
+    "service": "https",
+    "port": 443,
+    "exposure": "network",
+    "vuln_id": "CVE-2021-22205",
+    "entry_type": "cve",
+    "cwe_ids": [
+      "CWE-94"
+    ],
+    "capec_ids": [
+      "CAPEC-242",
+      "CAPEC-35",
+      "CAPEC-77"
+    ],
+    "attack_techniques": [
+      {
+        "id": "T1027.006",
+        "name": "HTML Smuggling",
+        "tactics": [
+          "Stealth"
+        ],
+        "primary_stride": "Repudiation",
+        "violated_property": "Non-Repudiation"
+      },
+      {
+        "id": "T1027.009",
+        "name": "Embedded Payloads",
+        "tactics": [
+          "Stealth"
+        ],
+        "primary_stride": "Repudiation",
+        "violated_property": "Non-Repudiation"
+      },
+      {
+        "id": "T1564.009",
+        "name": "Resource Forking",
+        "tactics": [
+          "Stealth"
+        ],
+        "primary_stride": "Repudiation",
+        "violated_property": "Non-Repudiation"
+      }
+    ],
+    "attack_tactics": [
+      "Stealth"
+    ],
+    "stride_tags": [
+      "Repudiation"
+    ],
+    "violated_properties": [
+      "Non-Repudiation"
+    ],
+    "mapping_status": "mapped",
+    "failure_stage": "",
+    "unmapped_reason": "",
+    "cvss_version": "3.1",
+    "cvss_score": 10.0,
+    "cvss_severity": "CRITICAL",
+    "cvss_vector": "CVSS:3.1/AV:N/AC:L/PR:N/UI:N/S:C/C:H/I:H/A:H",
+    "in_cisa_kev": true
+  },
+  {
+    "host_id": "H17",
+    "host_name": "app-server",
+    "zone": "server-lan",
+    "criticality": 4,
+    "service": "http",
+    "port": 8080,
+    "exposure": "network",
+    "vuln_id": "CVE-2017-5638",
+    "entry_type": "cve",
+    "cwe_ids": [
+      "CWE-755"
+    ],
+    "capec_ids": [],
+    "attack_techniques": [],
+    "attack_tactics": [],
+    "stride_tags": [],
+    "violated_properties": [],
+    "mapping_status": "unmapped",
+    "failure_stage": "hop2_cwe_capec",
+    "unmapped_reason": "No CAPEC v3.9 pattern has Related_Weakness for CWE-755",
+    "cvss_version": "3.1",
+    "cvss_score": 9.8,
+    "cvss_severity": "CRITICAL",
+    "cvss_vector": "CVSS:3.1/AV:N/AC:L/PR:N/UI:N/S:U/C:H/I:H/A:H",
+    "in_cisa_kev": true
+  },
+  {
+    "host_id": "H18",
+    "host_name": "backup",
+    "zone": "server-lan",
+    "criticality": 4,
+    "service": "kernel",
+    "port": 0,
+    "exposure": "local",
+    "vuln_id": "CVE-2022-0847",
+    "entry_type": "cve",
+    "cwe_ids": [
+      "CWE-665"
+    ],
+    "capec_ids": [
+      "CAPEC-26",
+      "CAPEC-29"
+    ],
+    "attack_techniques": [],
+    "attack_tactics": [],
+    "stride_tags": [],
+    "violated_properties": [],
+    "mapping_status": "unmapped",
+    "failure_stage": "hop3_capec_attack",
+    "unmapped_reason": "Linked CAPEC patterns (2: CAPEC-26, CAPEC-29) have no ATT&CK Taxonomy_Mapping in CAPEC v3.9",
+    "cvss_version": "3.1",
+    "cvss_score": 7.8,
+    "cvss_severity": "HIGH",
+    "cvss_vector": "CVSS:3.1/AV:L/AC:L/PR:L/UI:N/S:U/C:H/I:H/A:H",
+    "in_cisa_kev": true
+  },
+  {
+    "host_id": "H19",
+    "host_name": "log-server",
+    "zone": "server-lan",
+    "criticality": 3,
+    "service": "logstash",
+    "port": 5044,
+    "exposure": "network",
+    "vuln_id": "CVE-2021-44228",
+    "entry_type": "cve",
+    "cwe_ids": [
+      "CWE-20",
+      "CWE-400",
+      "CWE-502",
+      "CWE-917"
+    ],
+    "capec_ids": [
+      "CAPEC-10",
+      "CAPEC-101",
+      "CAPEC-104",
+      "CAPEC-108",
+      "CAPEC-109",
+      "CAPEC-110",
+      "CAPEC-120",
+      "CAPEC-13",
+      "CAPEC-135",
+      "CAPEC-136",
+      "CAPEC-14",
+      "CAPEC-153",
+      "CAPEC-182",
+      "CAPEC-209",
+      "CAPEC-22",
+      "CAPEC-23",
+      "CAPEC-230",
+      "CAPEC-231",
+      "CAPEC-24",
+      "CAPEC-250",
+      "CAPEC-261",
+      "CAPEC-267",
+      "CAPEC-28",
+      "CAPEC-3",
+      "CAPEC-31",
+      "CAPEC-42",
+      "CAPEC-43",
+      "CAPEC-45",
+      "CAPEC-46",
+      "CAPEC-47",
+      "CAPEC-473",
+      "CAPEC-52",
+      "CAPEC-53",
+      "CAPEC-588",
+      "CAPEC-63",
+      "CAPEC-64",
+      "CAPEC-664",
+      "CAPEC-67",
+      "CAPEC-7",
+      "CAPEC-71",
+      "CAPEC-72",
+      "CAPEC-73",
+      "CAPEC-78",
+      "CAPEC-79",
+      "CAPEC-8",
+      "CAPEC-80",
+      "CAPEC-81",
+      "CAPEC-83",
+      "CAPEC-85",
+      "CAPEC-88",
+      "CAPEC-9",
+      "CAPEC-147",
+      "CAPEC-227",
+      "CAPEC-492",
+      "CAPEC-586"
+    ],
+    "attack_techniques": [
+      {
+        "id": "T1690",
+        "name": "Prevent Command History Logging",
+        "tactics": [
+          "Defense Impairment"
+        ],
+        "primary_stride": "Tampering",
+        "violated_property": "Integrity"
+      },
+      {
+        "id": "T1574.006",
+        "name": "Dynamic Linker Hijacking",
+        "tactics": [
+          "Execution",
+          "Stealth"
+        ],
+        "primary_stride": "Elevation of Privilege",
+        "violated_property": "Authorization"
+      },
+      {
+        "id": "T1574.007",
+        "name": "Path Interception by PATH Environment Variable",
+        "tactics": [
+          "Execution",
+          "Stealth"
+        ],
+        "primary_stride": "Elevation of Privilege",
+        "violated_property": "Authorization"
+      },
+      {
+        "id": "T1027",
+        "name": "Obfuscated Files or Information",
+        "tactics": [
+          "Stealth"
+        ],
+        "primary_stride": "Repudiation",
+        "violated_property": "Non-Repudiation"
+      },
+      {
+        "id": "T1539",
+        "name": "Steal Web Session Cookie",
+        "tactics": [
+          "Credential Access"
+        ],
+        "primary_stride": "Information Disclosure",
+        "violated_property": "Confidentiality"
+      },
+      {
+        "id": "T1036.001",
+        "name": "Invalid Code Signature",
+        "tactics": [
+          "Stealth"
+        ],
+        "primary_stride": "Spoofing",
+        "violated_property": "Authentication"
+      },
+      {
+        "id": "T1553.002",
+        "name": "Code Signing",
+        "tactics": [
+          "Defense Impairment"
+        ],
+        "primary_stride": "Tampering",
+        "violated_property": "Integrity"
+      },
+      {
+        "id": "T1499",
+        "name": "Endpoint Denial of Service",
+        "tactics": [
+          "Impact"
+        ],
+        "primary_stride": "Denial of Service",
+        "violated_property": "Availability"
+      }
+    ],
+    "attack_tactics": [
+      "Execution",
+      "Stealth",
+      "Defense Impairment",
+      "Credential Access",
+      "Impact"
+    ],
+    "stride_tags": [
+      "Tampering",
+      "Elevation of Privilege",
+      "Repudiation",
+      "Information Disclosure",
+      "Spoofing",
+      "Denial of Service"
+    ],
+    "violated_properties": [
+      "Integrity",
+      "Authorization",
+      "Non-Repudiation",
+      "Confidentiality",
+      "Authentication",
+      "Availability"
+    ],
+    "mapping_status": "mapped",
+    "failure_stage": "",
+    "unmapped_reason": "",
+    "cvss_version": "3.1",
+    "cvss_score": 10.0,
+    "cvss_severity": "CRITICAL",
+    "cvss_vector": "CVSS:3.1/AV:N/AC:L/PR:N/UI:N/S:C/C:H/I:H/A:H",
+    "in_cisa_kev": true
+  },
+  {
+    "host_id": "H20",
+    "host_name": "db-customers",
+    "zone": "db-zone",
+    "criticality": 5,
+    "service": "mysql",
+    "port": 3306,
+    "exposure": "network",
+    "vuln_id": "CVE-2012-2122",
+    "entry_type": "cve",
+    "cwe_ids": [
+      "CWE-287"
+    ],
+    "capec_ids": [
+      "CAPEC-114",
+      "CAPEC-115",
+      "CAPEC-151",
+      "CAPEC-194",
+      "CAPEC-22",
+      "CAPEC-57",
+      "CAPEC-593",
+      "CAPEC-633",
+      "CAPEC-650",
+      "CAPEC-94"
+    ],
+    "attack_techniques": [
+      {
+        "id": "T1548",
+        "name": "Abuse Elevation Control Mechanism",
+        "tactics": [
+          "Privilege Escalation"
+        ],
+        "primary_stride": "Elevation of Privilege",
+        "violated_property": "Authorization"
+      },
+      {
+        "id": "T1040",
+        "name": "Network Sniffing",
+        "tactics": [
+          "Credential Access",
+          "Discovery"
+        ],
+        "primary_stride": "Information Disclosure",
+        "violated_property": "Confidentiality"
+      },
+      {
+        "id": "T1185",
+        "name": "Browser Session Hijacking",
+        "tactics": [
+          "Collection"
+        ],
+        "primary_stride": "Information Disclosure",
+        "violated_property": "Confidentiality"
+      },
+      {
+        "id": "T1550.001",
+        "name": "Application Access Token",
+        "tactics": [
+          "Lateral Movement"
+        ],
+        "primary_stride": "Elevation of Privilege",
+        "violated_property": "Authorization"
+      },
+      {
+        "id": "T1563",
+        "name": "Remote Service Session Hijacking",
+        "tactics": [
+          "Lateral Movement"
+        ],
+        "primary_stride": "Elevation of Privilege",
+        "violated_property": "Authorization"
+      },
+      {
+        "id": "T1134",
+        "name": "Access Token Manipulation",
+        "tactics": [
+          "Privilege Escalation",
+          "Stealth"
+        ],
+        "primary_stride": "Elevation of Privilege",
+        "violated_property": "Authorization"
+      },
+      {
+        "id": "T1505.003",
+        "name": "Web Shell",
+        "tactics": [
+          "Persistence"
+        ],
+        "primary_stride": "Tampering",
+        "violated_property": "Integrity"
+      },
+      {
+        "id": "T1557",
+        "name": "Adversary-in-the-Middle",
+        "tactics": [
+          "Credential Access",
+          "Collection"
+        ],
+        "primary_stride": "Information Disclosure",
+        "violated_property": "Confidentiality"
+      }
+    ],
+    "attack_tactics": [
+      "Persistence",
+      "Privilege Escalation",
+      "Stealth",
+      "Credential Access",
+      "Discovery",
+      "Lateral Movement",
+      "Collection"
+    ],
+    "stride_tags": [
+      "Elevation of Privilege",
+      "Information Disclosure",
+      "Tampering"
+    ],
+    "violated_properties": [
+      "Authorization",
+      "Confidentiality",
+      "Integrity"
+    ],
+    "mapping_status": "mapped",
+    "failure_stage": "",
+    "unmapped_reason": "",
+    "cvss_version": "2.0",
+    "cvss_score": 5.1,
+    "cvss_severity": "MEDIUM",
+    "cvss_vector": "AV:N/AC:H/Au:N/C:P/I:P/A:P",
+    "in_cisa_kev": false
+  },
+  {
+    "host_id": "H20",
+    "host_name": "db-customers",
+    "zone": "db-zone",
+    "criticality": 5,
+    "service": "kernel",
+    "port": 0,
+    "exposure": "local",
+    "vuln_id": "CVE-2016-5195",
+    "entry_type": "cve",
+    "cwe_ids": [
+      "CWE-362"
+    ],
+    "capec_ids": [
+      "CAPEC-26",
+      "CAPEC-29"
+    ],
+    "attack_techniques": [],
+    "attack_tactics": [],
+    "stride_tags": [],
+    "violated_properties": [],
+    "mapping_status": "unmapped",
+    "failure_stage": "hop3_capec_attack",
+    "unmapped_reason": "Linked CAPEC patterns (2: CAPEC-26, CAPEC-29) have no ATT&CK Taxonomy_Mapping in CAPEC v3.9",
+    "cvss_version": "3.1",
+    "cvss_score": 7.0,
+    "cvss_severity": "HIGH",
+    "cvss_vector": "CVSS:3.1/AV:L/AC:H/PR:L/UI:N/S:U/C:H/I:H/A:H",
+    "in_cisa_kev": true
+  },
+  {
+    "host_id": "H21",
+    "host_name": "db-finance",
+    "zone": "db-zone",
+    "criticality": 5,
+    "service": "polkit",
+    "port": 0,
+    "exposure": "local",
+    "vuln_id": "CVE-2021-4034",
+    "entry_type": "cve",
+    "cwe_ids": [
+      "CWE-787",
+      "CWE-125"
+    ],
+    "capec_ids": [
+      "CAPEC-540"
+    ],
+    "attack_techniques": [],
+    "attack_tactics": [],
+    "stride_tags": [],
+    "violated_properties": [],
+    "mapping_status": "unmapped",
+    "failure_stage": "hop3_capec_attack",
+    "unmapped_reason": "Linked CAPEC patterns (1: CAPEC-540) have no ATT&CK Taxonomy_Mapping in CAPEC v3.9",
+    "cvss_version": "3.1",
+    "cvss_score": 7.8,
+    "cvss_severity": "HIGH",
+    "cvss_vector": "CVSS:3.1/AV:L/AC:L/PR:L/UI:N/S:U/C:H/I:H/A:H",
+    "in_cisa_kev": true
+  },
+  {
+    "host_id": "H23",
+    "host_name": "dev-ws1",
+    "zone": "dev-lan",
+    "criticality": 2,
+    "service": "http",
+    "port": 8080,
+    "exposure": "network",
+    "vuln_id": "CVE-2022-22965",
+    "entry_type": "cve",
+    "cwe_ids": [
+      "CWE-94"
+    ],
+    "capec_ids": [
+      "CAPEC-242",
+      "CAPEC-35",
+      "CAPEC-77"
+    ],
+    "attack_techniques": [
+      {
+        "id": "T1027.006",
+        "name": "HTML Smuggling",
+        "tactics": [
+          "Stealth"
+        ],
+        "primary_stride": "Repudiation",
+        "violated_property": "Non-Repudiation"
+      },
+      {
+        "id": "T1027.009",
+        "name": "Embedded Payloads",
+        "tactics": [
+          "Stealth"
+        ],
+        "primary_stride": "Repudiation",
+        "violated_property": "Non-Repudiation"
+      },
+      {
+        "id": "T1564.009",
+        "name": "Resource Forking",
+        "tactics": [
+          "Stealth"
+        ],
+        "primary_stride": "Repudiation",
+        "violated_property": "Non-Repudiation"
+      }
+    ],
+    "attack_tactics": [
+      "Stealth"
+    ],
+    "stride_tags": [
+      "Repudiation"
+    ],
+    "violated_properties": [
+      "Non-Repudiation"
+    ],
+    "mapping_status": "mapped",
+    "failure_stage": "",
+    "unmapped_reason": "",
+    "cvss_version": "3.1",
+    "cvss_score": 9.8,
+    "cvss_severity": "CRITICAL",
+    "cvss_vector": "CVSS:3.1/AV:N/AC:L/PR:N/UI:N/S:U/C:H/I:H/A:H",
+    "in_cisa_kev": true
+  },
+  {
+    "host_id": "H24",
+    "host_name": "test-cms",
+    "zone": "dev-lan",
+    "criticality": 2,
+    "service": "http",
+    "port": 80,
+    "exposure": "network",
+    "vuln_id": "CVE-2018-7600",
+    "entry_type": "cve",
+    "cwe_ids": [
+      "CWE-20"
+    ],
+    "capec_ids": [
+      "CAPEC-10",
+      "CAPEC-101",
+      "CAPEC-104",
+      "CAPEC-108",
+      "CAPEC-109",
+      "CAPEC-110",
+      "CAPEC-120",
+      "CAPEC-13",
+      "CAPEC-135",
+      "CAPEC-136",
+      "CAPEC-14",
+      "CAPEC-153",
+      "CAPEC-182",
+      "CAPEC-209",
+      "CAPEC-22",
+      "CAPEC-23",
+      "CAPEC-230",
+      "CAPEC-231",
+      "CAPEC-24",
+      "CAPEC-250",
+      "CAPEC-261",
+      "CAPEC-267",
+      "CAPEC-28",
+      "CAPEC-3",
+      "CAPEC-31",
+      "CAPEC-42",
+      "CAPEC-43",
+      "CAPEC-45",
+      "CAPEC-46",
+      "CAPEC-47",
+      "CAPEC-473",
+      "CAPEC-52",
+      "CAPEC-53",
+      "CAPEC-588",
+      "CAPEC-63",
+      "CAPEC-64",
+      "CAPEC-664",
+      "CAPEC-67",
+      "CAPEC-7",
+      "CAPEC-71",
+      "CAPEC-72",
+      "CAPEC-73",
+      "CAPEC-78",
+      "CAPEC-79",
+      "CAPEC-8",
+      "CAPEC-80",
+      "CAPEC-81",
+      "CAPEC-83",
+      "CAPEC-85",
+      "CAPEC-88",
+      "CAPEC-9"
+    ],
+    "attack_techniques": [
+      {
+        "id": "T1690",
+        "name": "Prevent Command History Logging",
+        "tactics": [
+          "Defense Impairment"
+        ],
+        "primary_stride": "Tampering",
+        "violated_property": "Integrity"
+      },
+      {
+        "id": "T1574.006",
+        "name": "Dynamic Linker Hijacking",
+        "tactics": [
+          "Execution",
+          "Stealth"
+        ],
+        "primary_stride": "Elevation of Privilege",
+        "violated_property": "Authorization"
+      },
+      {
+        "id": "T1574.007",
+        "name": "Path Interception by PATH Environment Variable",
+        "tactics": [
+          "Execution",
+          "Stealth"
+        ],
+        "primary_stride": "Elevation of Privilege",
+        "violated_property": "Authorization"
+      },
+      {
+        "id": "T1027",
+        "name": "Obfuscated Files or Information",
+        "tactics": [
+          "Stealth"
+        ],
+        "primary_stride": "Repudiation",
+        "violated_property": "Non-Repudiation"
+      },
+      {
+        "id": "T1539",
+        "name": "Steal Web Session Cookie",
+        "tactics": [
+          "Credential Access"
+        ],
+        "primary_stride": "Information Disclosure",
+        "violated_property": "Confidentiality"
+      },
+      {
+        "id": "T1036.001",
+        "name": "Invalid Code Signature",
+        "tactics": [
+          "Stealth"
+        ],
+        "primary_stride": "Spoofing",
+        "violated_property": "Authentication"
+      },
+      {
+        "id": "T1553.002",
+        "name": "Code Signing",
+        "tactics": [
+          "Defense Impairment"
+        ],
+        "primary_stride": "Tampering",
+        "violated_property": "Integrity"
+      }
+    ],
+    "attack_tactics": [
+      "Execution",
+      "Stealth",
+      "Defense Impairment",
+      "Credential Access"
+    ],
+    "stride_tags": [
+      "Tampering",
+      "Elevation of Privilege",
+      "Repudiation",
+      "Information Disclosure",
+      "Spoofing"
+    ],
+    "violated_properties": [
+      "Integrity",
+      "Authorization",
+      "Non-Repudiation",
+      "Confidentiality",
+      "Authentication"
+    ],
+    "mapping_status": "mapped",
+    "failure_stage": "",
+    "unmapped_reason": "",
+    "cvss_version": "3.1",
+    "cvss_score": 9.8,
+    "cvss_severity": "CRITICAL",
+    "cvss_vector": "CVSS:3.1/AV:N/AC:L/PR:N/UI:N/S:U/C:H/I:H/A:H",
+    "in_cisa_kev": true
+  },
+  {
+    "host_id": "H25",
+    "host_name": "ci-runner",
+    "zone": "dev-lan",
+    "criticality": 3,
+    "service": "sudo",
+    "port": 0,
+    "exposure": "local",
+    "vuln_id": "CVE-2021-3156",
+    "entry_type": "cve",
+    "cwe_ids": [
+      "CWE-193"
+    ],
+    "capec_ids": [],
+    "attack_techniques": [],
+    "attack_tactics": [],
+    "stride_tags": [],
+    "violated_properties": [],
+    "mapping_status": "unmapped",
+    "failure_stage": "hop2_cwe_capec",
+    "unmapped_reason": "No CAPEC v3.9 pattern has Related_Weakness for CWE-193",
+    "cvss_version": "3.1",
+    "cvss_score": 7.8,
+    "cvss_severity": "HIGH",
+    "cvss_vector": "CVSS:3.1/AV:L/AC:L/PR:L/UI:N/S:U/C:H/I:H/A:H",
+    "in_cisa_kev": true
+  },
+  {
+    "host_id": "H26",
+    "host_name": "jump-host",
+    "zone": "mgmt",
+    "criticality": 4,
+    "service": "ssh",
+    "port": 22,
+    "exposure": "network",
+    "vuln_id": "CVE-2018-15473",
+    "entry_type": "cve",
+    "cwe_ids": [
+      "CWE-362"
+    ],
+    "capec_ids": [
+      "CAPEC-26",
+      "CAPEC-29"
+    ],
+    "attack_techniques": [],
+    "attack_tactics": [],
+    "stride_tags": [],
+    "violated_properties": [],
+    "mapping_status": "unmapped",
+    "failure_stage": "hop3_capec_attack",
+    "unmapped_reason": "Linked CAPEC patterns (2: CAPEC-26, CAPEC-29) have no ATT&CK Taxonomy_Mapping in CAPEC v3.9",
+    "cvss_version": "3.1",
+    "cvss_score": 5.3,
+    "cvss_severity": "MEDIUM",
+    "cvss_vector": "CVSS:3.1/AV:N/AC:L/PR:N/UI:N/S:U/C:L/I:N/A:N",
+    "in_cisa_kev": false
+  },
+  {
+    "host_id": "H26",
+    "host_name": "jump-host",
+    "zone": "mgmt",
+    "criticality": 4,
+    "service": "ssh",
+    "port": 22,
+    "exposure": "network",
+    "vuln_id": "MC2",
+    "entry_type": "misconfiguration",
+    "cwe_ids": [],
+    "capec_ids": [
+      "CAPEC-49",
+      "CAPEC-112"
+    ],
+    "attack_techniques": [
+      {
+        "id": "T1110.001",
+        "name": "Password Guessing",
+        "tactics": [
+          "Credential Access"
+        ],
+        "primary_stride": "Spoofing",
+        "violated_property": "Authentication"
+      },
+      {
+        "id": "T1110",
+        "name": "Brute Force",
+        "tactics": [
+          "Credential Access"
+        ],
+        "primary_stride": "Spoofing",
+        "violated_property": "Authentication"
+      }
+    ],
+    "attack_tactics": [
+      "Credential Access"
+    ],
+    "stride_tags": [
+      "Spoofing"
+    ],
+    "violated_properties": [
+      "Authentication"
+    ],
+    "mapping_status": "mapped_via_capec",
+    "failure_stage": "",
+    "unmapped_reason": "",
+    "cvss_version": "",
+    "cvss_score": null,
+    "cvss_severity": "",
+    "cvss_vector": "",
+    "in_cisa_kev": false
+  },
+  {
+    "host_id": "H27",
+    "host_name": "monitoring",
+    "zone": "mgmt",
+    "criticality": 2,
+    "service": "http",
+    "port": 3000,
+    "exposure": "network",
+    "vuln_id": "CVE-2021-43798",
+    "entry_type": "cve",
+    "cwe_ids": [
+      "CWE-22"
+    ],
+    "capec_ids": [
+      "CAPEC-126",
+      "CAPEC-64",
+      "CAPEC-76",
+      "CAPEC-78",
+      "CAPEC-79"
+    ],
+    "attack_techniques": [],
+    "attack_tactics": [],
+    "stride_tags": [],
+    "violated_properties": [],
+    "mapping_status": "unmapped",
+    "failure_stage": "hop3_capec_attack",
+    "unmapped_reason": "Linked CAPEC patterns (5: CAPEC-126, CAPEC-64, CAPEC-76, CAPEC-78, CAPEC-79) have no ATT&CK Taxonomy_Mapping in CAPEC v3.9",
+    "cvss_version": "3.1",
+    "cvss_score": 7.5,
+    "cvss_severity": "HIGH",
+    "cvss_vector": "CVSS:3.1/AV:N/AC:L/PR:N/UI:N/S:U/C:H/I:N/A:N",
+    "in_cisa_kev": true
+  }
+]

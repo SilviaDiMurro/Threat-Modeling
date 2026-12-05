@@ -1,0 +1,25 @@
+entry_type,vuln_id,cvss_score,cvss_severity,in_cisa_kev,cwe_ids,capec_count,attack_technique_ids,attack_tactics,stride_tags,mapping_status,failure_stage,unmapped_reason
+cve,CVE-2011-2523,9.8,CRITICAL,False,CWE-78,5,,,,unmapped,hop3_capec_attack,"Linked CAPEC patterns (5: CAPEC-108, CAPEC-15, CAPEC-43, CAPEC-6, CAPEC-88) have no ATT&CK Taxonomy_Mapping in CAPEC v3.9"
+cve,CVE-2012-2122,5.1,MEDIUM,False,CWE-287,10,T1548; T1040; T1185; T1550.001; T1563; T1134; T1505.003; T1557,Persistence; Privilege Escalation; Stealth; Credential Access; Discovery; Lateral Movement; Collection,Elevation of Privilege; Information Disclosure; Tampering,mapped,,
+cve,CVE-2016-5195,7.0,HIGH,True,CWE-362,2,,,,unmapped,hop3_capec_attack,"Linked CAPEC patterns (2: CAPEC-26, CAPEC-29) have no ATT&CK Taxonomy_Mapping in CAPEC v3.9"
+cve,CVE-2017-0144,8.8,HIGH,True,NVD-CWE-noinfo,0,,,,unmapped,hop1_nvd_cwe,NVD reports NVD-CWE-noinfo instead of a concrete CWE ID
+cve,CVE-2017-5638,9.8,CRITICAL,True,CWE-755,0,,,,unmapped,hop2_cwe_capec,No CAPEC v3.9 pattern has Related_Weakness for CWE-755
+cve,CVE-2017-7494,9.8,CRITICAL,True,CWE-94,3,T1027.006; T1027.009; T1564.009,Stealth,Repudiation,mapped,,
+cve,CVE-2018-15473,5.3,MEDIUM,False,CWE-362,2,,,,unmapped,hop3_capec_attack,"Linked CAPEC patterns (2: CAPEC-26, CAPEC-29) have no ATT&CK Taxonomy_Mapping in CAPEC v3.9"
+cve,CVE-2018-7600,9.8,CRITICAL,True,CWE-20,51,T1690; T1574.006; T1574.007; T1027; T1539; T1036.001; T1553.002,Execution; Stealth; Defense Impairment; Credential Access,Tampering; Elevation of Privilege; Repudiation; Information Disclosure; Spoofing,mapped,,
+cve,CVE-2019-0708,9.8,CRITICAL,True,CWE-416,0,,,,unmapped,hop2_cwe_capec,No CAPEC v3.9 pattern has Related_Weakness for CWE-416
+cve,CVE-2019-11510,10.0,CRITICAL,True,CWE-22,5,,,,unmapped,hop3_capec_attack,"Linked CAPEC patterns (5: CAPEC-126, CAPEC-64, CAPEC-76, CAPEC-78, CAPEC-79) have no ATT&CK Taxonomy_Mapping in CAPEC v3.9"
+cve,CVE-2020-1472,5.5,MEDIUM,True,NVD-CWE-noinfo,0,,,,unmapped,hop1_nvd_cwe,NVD reports NVD-CWE-noinfo instead of a concrete CWE ID
+cve,CVE-2021-22205,10.0,CRITICAL,True,CWE-94,3,T1027.006; T1027.009; T1564.009,Stealth,Repudiation,mapped,,
+cve,CVE-2021-26855,9.1,CRITICAL,True,CWE-918,1,,,,unmapped,hop3_capec_attack,Linked CAPEC patterns (1: CAPEC-664) have no ATT&CK Taxonomy_Mapping in CAPEC v3.9
+cve,CVE-2021-3156,7.8,HIGH,True,CWE-193,0,,,,unmapped,hop2_cwe_capec,No CAPEC v3.9 pattern has Related_Weakness for CWE-193
+cve,CVE-2021-34527,8.8,HIGH,True,NVD-CWE-noinfo,0,,,,unmapped,hop1_nvd_cwe,NVD reports NVD-CWE-noinfo instead of a concrete CWE ID
+cve,CVE-2021-4034,7.8,HIGH,True,CWE-787; CWE-125,1,,,,unmapped,hop3_capec_attack,Linked CAPEC patterns (1: CAPEC-540) have no ATT&CK Taxonomy_Mapping in CAPEC v3.9
+cve,CVE-2021-41773,9.8,CRITICAL,True,CWE-22,5,,,,unmapped,hop3_capec_attack,"Linked CAPEC patterns (5: CAPEC-126, CAPEC-64, CAPEC-76, CAPEC-78, CAPEC-79) have no ATT&CK Taxonomy_Mapping in CAPEC v3.9"
+cve,CVE-2021-43798,7.5,HIGH,True,CWE-22,5,,,,unmapped,hop3_capec_attack,"Linked CAPEC patterns (5: CAPEC-126, CAPEC-64, CAPEC-76, CAPEC-78, CAPEC-79) have no ATT&CK Taxonomy_Mapping in CAPEC v3.9"
+cve,CVE-2021-44228,10.0,CRITICAL,True,CWE-20; CWE-400; CWE-502; CWE-917,55,T1690; T1574.006; T1574.007; T1027; T1539; T1036.001; T1553.002; T1499,Execution; Stealth; Defense Impairment; Credential Access; Impact,Tampering; Elevation of Privilege; Repudiation; Information Disclosure; Spoofing; Denial of Service,mapped,,
+cve,CVE-2022-0847,7.8,HIGH,True,CWE-665,2,,,,unmapped,hop3_capec_attack,"Linked CAPEC patterns (2: CAPEC-26, CAPEC-29) have no ATT&CK Taxonomy_Mapping in CAPEC v3.9"
+cve,CVE-2022-22965,9.8,CRITICAL,True,CWE-94,3,T1027.006; T1027.009; T1564.009,Stealth,Repudiation,mapped,,
+cve,CVE-2022-26134,9.8,CRITICAL,True,CWE-917,0,,,,unmapped,hop2_cwe_capec,No CAPEC v3.9 pattern has Related_Weakness for CWE-917
+misconfiguration,MC1,,,False,,1,T1078.001,Initial Access; Persistence; Privilege Escalation; Stealth,Spoofing,mapped_via_capec,,
+misconfiguration,MC2,,,False,,2,T1110.001; T1110,Credential Access,Spoofing,mapped_via_capec,,
