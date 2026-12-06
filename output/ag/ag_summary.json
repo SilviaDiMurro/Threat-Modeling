@@ -1,0 +1,63 @@
+{
+  "model": "TVA (Topological Vulnerability Analysis)",
+  "tva_nodes": 82,
+  "tva_edges": 422,
+  "paths_per_goal": {
+    "G1": 10877,
+    "G2": 77244,
+    "G3": 1408
+  },
+  "total_paths": 89529,
+  "target_risk_per_goal": {
+    "G1": 2.5315,
+    "G2": 10.873,
+    "G3": 2.4972
+  },
+  "computation_time_ms": 8652.44,
+  "top_3_paths": [
+    {
+      "scenario": "S2",
+      "goal": "G2",
+      "edges": [
+        "CVE-2020-1472:445"
+      ],
+      "sequence": "H10(U) -> [CVE-2020-1472:445] H13(R)",
+      "steps": 1,
+      "mtao": 1.0,
+      "impact": 10.873,
+      "likelihood": 1.0,
+      "risk": 10.873,
+      "rank": 1
+    },
+    {
+      "scenario": "S1",
+      "goal": "G2",
+      "edges": [
+        "CVE-2021-26855:443",
+        "CVE-2020-1472:445"
+      ],
+      "sequence": "internet(N) -> [CVE-2021-26855:443] H03(R) -> [CVE-2020-1472:445] H13(R)",
+      "steps": 2,
+      "mtao": 2.0,
+      "impact": 10.873,
+      "likelihood": 0.5,
+      "risk": 5.4365,
+      "rank": 2
+    },
+    {
+      "scenario": "S2",
+      "goal": "G2",
+      "edges": [
+        "CVE-2021-26855:443",
+        "CVE-2020-1472:445"
+      ],
+      "sequence": "H10(U) -> [CVE-2021-26855:443] H03(R) -> [CVE-2020-1472:445] H13(R)",
+      "steps": 2,
+      "mtao": 2.0,
+      "impact": 10.873,
+      "likelihood": 0.5,
+      "risk": 5.4365,
+      "rank": 3
+    }
+  ]
+}
