@@ -7,8 +7,6 @@ import matplotlib.pyplot as plt
 import matplotlib.patches as mpatches
 import networkx as nx
 
-# Mappatura CVSS v3.1 base metrics per le 22 CVE di network.json
-# Formato: (AV, AC, PR, UI, C, I, A, is_cred_disclosure)
 CVE_CVSS_V31 = {
     "CVE-2021-41773": ("N", "L", "N", "N", "H", "H", "H", False),  # H01 Apache 2.4.49 RCE
     "CVE-2021-26855": ("N", "L", "N", "N", "H", "H", "H", False),  # H03 Exchange ProxyLogon
@@ -34,7 +32,6 @@ CVE_CVSS_V31 = {
     "CVE-2021-43798": ("N", "L", "N", "N", "H", "N", "N", False),  # H27 Grafana directory traversal
 }
 
-# Pesi numerici CVSS v3.1 per calcolare il tasso di successo lambda_i
 AV_WEIGHT = {"N": 0.85, "A": 0.62, "L": 0.55, "P": 0.20}
 AC_WEIGHT = {"L": 0.77, "H": 0.44}
 PR_WEIGHT = {"N": 0.85, "L": 0.62, "H": 0.27}
@@ -64,7 +61,6 @@ def post_condition(c: str, i: str, a: str) -> str:
 def compute_lambda(av: str, ac: str, pr: str, ui: str) -> float:
     """Calcola il rate di exploitability lambda_i (normalizzato in (0, 1])."""
     raw = AV_WEIGHT[av] * AC_WEIGHT[ac] * PR_WEIGHT[pr] * UI_WEIGHT[ui]
-    # Normalizzazione rispetto al massimo teorico (0.85 * 0.77 * 0.85 * 0.85 = 0.4728)
     return round(min(1.0, raw / 0.4728), 4)
 
 
@@ -82,7 +78,6 @@ def build_service_reachability(data: dict) -> set[tuple[str, str, int]]:
     for h in hosts.values():
         zone_hosts.setdefault(h["zone"], []).append(h["id"])
 
-    # Mappa (host_id, port) -> service_name (esclude porta 0 locale)
     exposed = set()
     for h in hosts.values():
         for s in h.get("services", []):
@@ -91,7 +86,6 @@ def build_service_reachability(data: dict) -> set[tuple[str, str, int]]:
 
     reachable = set()
 
-    # 1. Connettività intra-zona (Assumption Task 1)
     for z, h_list in zone_hosts.items():
         for src in h_list:
             for dst in h_list:
@@ -100,7 +94,6 @@ def build_service_reachability(data: dict) -> set[tuple[str, str, int]]:
                         if h_id == dst:
                             reachable.add((src, dst, port))
 
-    # 2. Regole firewall esplicite
     for rule in data["network"]["firewall_rules"]:
         if rule["action"] != "allow":
             continue
@@ -129,18 +122,15 @@ def build_attack_graph(data: dict) -> nx.MultiDiGraph:
     hosts = {h["id"]: h for h in data["network"]["hosts"]}
     reachable = build_service_reachability(data)
 
-    # Aggiunge tutti gli stati (host, privilege) e lo stato iniziale internet
     G.add_node(("internet", "none"), host="internet", priv="none", zone="internet", criticality=0)
     for h_id, h in hosts.items():
         for priv in ["none", "user", "root"]:
             G.add_node((h_id, priv), host=h_id, priv=priv, zone=h["zone"], criticality=h["criticality"])
 
-    # Transizioni implicite di escalation monotona sullo stesso host (root -> user)
     for h_id in hosts:
         G.add_edge((h_id, "root"), (h_id, "user"), label="priv_downgrade", step_type="implicit",
                    lambda_val=1.0, impact=compute_cia_impact("H", "H", "H", hosts[h_id]["criticality"]))
 
-    # 1. Transizioni da CVE
     for h_id, h in hosts.items():
         service_ports = {s["name"]: s["port"] for s in h.get("services", [])}
         for vuln in h.get("vulnerabilities", []):
@@ -156,7 +146,6 @@ def build_attack_graph(data: dict) -> nx.MultiDiGraph:
             imp = compute_cia_impact(c, i, a, h["criticality"])
 
             if access == "LOCAL":
-                # Richiede già privilegio >= req_priv sullo stesso host
                 for p_curr in ["user", "root"]:
                     if PRIV_ORDER[p_curr] >= PRIV_ORDER[req_priv] and PRIV_ORDER[gained_priv] > PRIV_ORDER[p_curr]:
                         G.add_edge(
@@ -165,19 +154,16 @@ def build_attack_graph(data: dict) -> nx.MultiDiGraph:
                             lambda_val=lam, impact=imp
                         )
             else:
-                # Accesso remoto: richiede raggiungibilità sulla porta del servizio
                 for (src_h, dst_h, r_port) in reachable:
                     if dst_h == h_id and r_port == port:
                         src_privs = ["none"] if src_h == "internet" else ["user", "root"]
                         for sp in src_privs:
-                            # L'attaccante da src_h sfrutta la vulnerabilità remota su h_id
                             if PRIV_ORDER[gained_priv] > 0:
                                 G.add_edge(
                                     (src_h, sp), (h_id, gained_priv),
                                     label=f"{cve}:{port}", step_type="cve_remote", cve=cve,
                                     lambda_val=lam, impact=imp
                                 )
-                            # Caso speciale CVE-2019-11510 su H04: furto credenziali VPN -> accesso corp-lan
                             if is_cred and h_id == "H04":
                                 G.add_edge(
                                     (src_h, sp), ("H04", "user"),
@@ -185,7 +171,6 @@ def build_attack_graph(data: dict) -> nx.MultiDiGraph:
                                     lambda_val=lam, impact=imp
                                 )
 
-    # 2. Transizioni da Misconfigurations (MC1, MC2)
     for h_id, h in hosts.items():
         service_ports = {s["name"]: s["port"] for s in h.get("services", [])}
         for mc in h.get("misconfigurations", []):
@@ -204,8 +189,6 @@ def build_attack_graph(data: dict) -> nx.MultiDiGraph:
                             lambda_val=lam, impact=imp
                         )
 
-    # 3. Transizioni da Trust Relations (T1-T9)
-    # Nota: le trust relation richiedono anche che ci sia un canale di rete permesso (o SSH/DB/SMB/RDP)
     any_reachable_pair = {(s, d) for (s, d, _) in reachable}
     for tr in data["network"]["trust_relations"]:
         t_id = tr["id"]
@@ -222,7 +205,6 @@ def build_attack_graph(data: dict) -> nx.MultiDiGraph:
             hosts[dst_h]["criticality"]
         )
 
-        # Verifica raggiungibilità di rete tra src_h e dst_h (inclusi flussi backup H18->DB su porta 22 ACL)
         is_conn = (src_h, dst_h) in any_reachable_pair or (src_h == "H18" and dst_h in {"H20", "H21", "H22"})
         if not is_conn:
             continue
@@ -246,7 +228,6 @@ def enumerate_and_score_paths(G: nx.MultiDiGraph, data: dict, max_depth: int = 7
     }
     goals = {g["id"]: (g["host"], g["privilege"]) for g in data["goals"]}
 
-    # Pruning preventivo: manteniamo solo nodi raggiungibili dalle sorgenti e che raggiungono almeno un goal
     forward_nodes = set()
     for start_node in scenarios.values():
         if start_node in G:
@@ -261,7 +242,6 @@ def enumerate_and_score_paths(G: nx.MultiDiGraph, data: dict, max_depth: int = 7
     active_nodes = forward_nodes & backward_nodes
     G_pruned = G.subgraph(active_nodes).copy()
 
-    # Conversione in DiGraph pesato prendendo per ogni coppia (u, v) l'arco con lambda massimo
     G_simple = nx.DiGraph()
     for u, v, edata in G_pruned.edges(data=True):
         if u == v:
@@ -277,9 +257,7 @@ def enumerate_and_score_paths(G: nx.MultiDiGraph, data: dict, max_depth: int = 7
             if target_node not in G_simple:
                 continue
             for node_path in nx.all_simple_paths(G_simple, source=start_node, target=target_node, cutoff=max_depth):
-                # Evita cicli inutili sullo stesso host (es. tornare su un host già visitato)
                 visited_hosts = [n[0] for n in node_path]
-                # Permettiamo al massimo 2 occorrenze consecutive dello stesso host (es. user -> root)
                 compressed_hosts = [visited_hosts[0]] + [
                     visited_hosts[i] for i in range(1, len(visited_hosts)) if visited_hosts[i] != visited_hosts[i - 1]
                 ]
@@ -325,7 +303,6 @@ def enumerate_and_score_paths(G: nx.MultiDiGraph, data: dict, max_depth: int = 7
 
 def plot_attack_graph(G: nx.MultiDiGraph, ranked_paths: list[dict], out_path: Path) -> None:
     """Disegna il sottografo attivo evidenziando i Top 3 path a rischio massimo."""
-    # Costruisce il sottografo dei nodi coinvolti nei path enumerati
     relevant_nodes = set()
     for p in ranked_paths:
         relevant_nodes.update(p["nodes"])
@@ -336,7 +313,6 @@ def plot_attack_graph(G: nx.MultiDiGraph, ranked_paths: list[dict], out_path: Pa
             if not H.has_edge(u, v):
                 H.add_edge(u, v, label=edata["label"])
 
-    # Layout stratificato per zona di rete
     zone_x = {
         "internet": 0.0,
         "dmz": 1.5,
@@ -361,7 +337,7 @@ def plot_attack_graph(G: nx.MultiDiGraph, ranked_paths: list[dict], out_path: Pa
             pos[n] = (zone_x.get(z, 4.0), y)
 
     top3 = ranked_paths[:3]
-    top_colors = ["#d62728", "#ff7f0e", "#9467bd"]  # Rosso, Arancione, Viola
+    top_colors = ["#d62728", "#ff7f0e", "#9467bd"]  
 
     edge_colors = {}
     edge_widths = {}
@@ -374,39 +350,35 @@ def plot_attack_graph(G: nx.MultiDiGraph, ranked_paths: list[dict], out_path: Pa
     plt.figure(figsize=(16, 9), dpi=300)
     ax = plt.gca()
 
-    # Disegna archi di sfondo
     bg_edges = [e for e in H.edges() if e not in edge_colors]
     nx.draw_networkx_edges(
         H, pos, edgelist=bg_edges, edge_color="#cccccc", width=1.0,
         arrows=True, arrowsize=12, connectionstyle="arc3,rad=0.08", ax=ax
     )
 
-    # Disegna archi Top 3
     for e, col in edge_colors.items():
         nx.draw_networkx_edges(
             H, pos, edgelist=[e], edge_color=col, width=edge_widths[e],
             arrows=True, arrowsize=18, connectionstyle="arc3,rad=0.08", ax=ax
         )
 
-    # Colorazione nodi (Sorgenti, Goal, Intermedi)
     starts = {("internet", "none"), ("H10", "user")}
     goals = {("H20", "root"), ("H13", "root"), ("H21", "user")}
 
     node_colors = []
     for n in H.nodes():
         if n in starts:
-            node_colors.append("#2ca02c")   # Verde: entry point
+            node_colors.append("#2ca02c")  
         elif n in goals:
-            node_colors.append("#e31a1c")   # Rosso scuro: target goal
+            node_colors.append("#e31a1c")   
         else:
-            node_colors.append("#a6cee3")   # Azzurro: nodi intermedi
+            node_colors.append("#a6cee3")   
 
     nx.draw_networkx_nodes(H, pos, node_color=node_colors, node_size=1300, edgecolors="#222222", linewidths=1.2, ax=ax)
 
     labels = {n: f"{n[0]}\n({n[1].upper()})" for n in H.nodes()}
     nx.draw_networkx_labels(H, pos, labels=labels, font_size=8, font_weight="bold", ax=ax)
 
-    # Etichette sugli archi dei Top 3
     top_edge_labels = {e: H.edges[e]["label"] for e in edge_colors}
     nx.draw_networkx_edge_labels(H, pos, edge_labels=top_edge_labels, font_size=7, font_color="#111111", ax=ax)
 
@@ -439,7 +411,6 @@ def run_attack_graph(network_path: str = "network.json", output_dir: str = "outp
     out_dir = Path(output_dir)
     out_dir.mkdir(parents=True, exist_ok=True)
 
-    # Calcolo Target Risk per ciascun goal (max over paths)
     target_risks = {}
     goal_counts = {"G1": 0, "G2": 0, "G3": 0}
     for g_id in ["G1", "G2", "G3"]:
@@ -460,7 +431,6 @@ def run_attack_graph(network_path: str = "network.json", output_dir: str = "outp
         ],
     }
 
-    # Salvataggio CSV
     csv_path = out_dir / "attack_paths.csv"
     with open(csv_path, "w", newline="", encoding="utf-8") as f:
         writer = csv.DictWriter(
@@ -470,7 +440,6 @@ def run_attack_graph(network_path: str = "network.json", output_dir: str = "outp
         for p in ranked_paths:
             writer.writerow({k: p[k] for k in writer.fieldnames})
 
-    # Salvataggio JSON dettagliato
     json_paths = out_dir / "attack_paths.json"
     serializable_paths = []
     for p in ranked_paths:
@@ -480,11 +449,9 @@ def run_attack_graph(network_path: str = "network.json", output_dir: str = "outp
     with open(json_paths, "w", encoding="utf-8") as f:
         json.dump(serializable_paths, f, indent=2)
 
-    # Salvataggio Summary JSON
     with open(out_dir / "ag_summary.json", "w", encoding="utf-8") as f:
         json.dump(summary, f, indent=2)
 
-    # Generazione PNG
     if ranked_paths:
         plot_attack_graph(G, ranked_paths, out_dir / "attack_graph.png")
 
