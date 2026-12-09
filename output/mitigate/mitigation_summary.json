@@ -1,0 +1,383 @@
+{
+  "model": "Task 5 mitigation selection over the Task 4 MultiGraph",
+  "objective": "Minimise equal-weight sum of residual G1, G2 and G3 target risks; then minimise maximum target risk, cost, and mitigation IDs.",
+  "path_scope": {
+    "host_acyclic": true,
+    "edge_distinct": true,
+    "max_transitions": 7
+  },
+  "baseline": {
+    "selected_mitigations": [],
+    "selected_cost": 0,
+    "remaining_budget": {
+      "30": 74010.0,
+      "60": 148020.0
+    },
+    "surviving_paths": 21408,
+    "paths_per_goal": {
+      "G1": 5040,
+      "G2": 15741,
+      "G3": 627
+    },
+    "target_risk_per_goal": {
+      "G1": 2.5315,
+      "G2": 10.873,
+      "G3": 2.4171
+    },
+    "residual_risk": 15.8216,
+    "risk_reduction": 0.0,
+    "risk_reduction_percent": 0.0,
+    "max_target_risk": 10.873,
+    "effects": {
+      "patched_cves": [],
+      "removed_trusts": [],
+      "fixed_misconfigurations": [],
+      "blocked_flows": [],
+      "time_scaling": [],
+      "detect_only": []
+    },
+    "fastest_path_mtao": 1.0,
+    "critical_transitions": [
+      {
+        "transition_id": "CVE-2020-1472",
+        "surviving_paths_broken_if_removed": 18677
+      },
+      {
+        "transition_id": "CVE-2019-11510",
+        "surviving_paths_broken_if_removed": 11573
+      },
+      {
+        "transition_id": "CVE-2019-0708",
+        "surviving_paths_broken_if_removed": 11400
+      },
+      {
+        "transition_id": "CVE-2017-0144",
+        "surviving_paths_broken_if_removed": 11014
+      },
+      {
+        "transition_id": "CVE-2017-5638",
+        "surviving_paths_broken_if_removed": 10981
+      },
+      {
+        "transition_id": "CVE-2021-22205",
+        "surviving_paths_broken_if_removed": 9832
+      },
+      {
+        "transition_id": "CVE-2022-26134",
+        "surviving_paths_broken_if_removed": 8373
+      },
+      {
+        "transition_id": "CVE-2017-7494",
+        "surviving_paths_broken_if_removed": 8329
+      },
+      {
+        "transition_id": "MC1",
+        "surviving_paths_broken_if_removed": 7345
+      },
+      {
+        "transition_id": "CVE-2021-44228",
+        "surviving_paths_broken_if_removed": 6253
+      }
+    ]
+  },
+  "budget_limits": {
+    "30": 74010.0,
+    "60": 148020.0
+  },
+  "catalogue_size": 18,
+  "task4_graph": {
+    "nodes": 82,
+    "edges": 343,
+    "reachability_tuples": 266
+  },
+  "budgets": {
+    "30": {
+      "greedy": {
+        "selected_mitigations": [
+          "M17",
+          "M07",
+          "M09"
+        ],
+        "selected_cost": 18500,
+        "remaining_budget": {
+          "30": 55510.0,
+          "60": 129520.0
+        },
+        "surviving_paths": 0,
+        "paths_per_goal": {
+          "G1": 0,
+          "G2": 0,
+          "G3": 0
+        },
+        "target_risk_per_goal": {
+          "G1": 0.0,
+          "G2": 0.0,
+          "G3": 0.0
+        },
+        "residual_risk": 0.0,
+        "risk_reduction": 15.8216,
+        "risk_reduction_percent": 100.0,
+        "max_target_risk": 0.0,
+        "effects": {
+          "patched_cves": [
+            {
+              "host": "H13",
+              "cve": "CVE-2020-1472"
+            },
+            {
+              "host": "H20",
+              "cve": "CVE-2012-2122"
+            },
+            {
+              "host": "H20",
+              "cve": "CVE-2016-5195"
+            }
+          ],
+          "removed_trusts": [],
+          "fixed_misconfigurations": [
+            {
+              "host": "H26",
+              "misconfiguration": "MC2"
+            }
+          ],
+          "blocked_flows": [],
+          "time_scaling": [],
+          "detect_only": []
+        },
+        "method": "greedy",
+        "budget_percentage": 30,
+        "budget_limit": 74010.0,
+        "selection_steps": [
+          {
+            "mitigation": "M17",
+            "marginal_risk_reduction": 0.5685,
+            "cost": 500,
+            "risk_reduction_per_euro": 0.001137
+          },
+          {
+            "mitigation": "M07",
+            "marginal_risk_reduction": 4.3801,
+            "cost": 3000,
+            "risk_reduction_per_euro": 0.00146003
+          },
+          {
+            "mitigation": "M09",
+            "marginal_risk_reduction": 10.873,
+            "cost": 15000,
+            "risk_reduction_per_euro": 0.00072487
+          }
+        ],
+        "independent_recomputation_verified": true,
+        "fastest_path_mtao": null,
+        "critical_remaining_transitions": []
+      },
+      "exact": {
+        "selected_mitigations": [
+          "M07",
+          "M09",
+          "M17"
+        ],
+        "selected_cost": 18500,
+        "remaining_budget": {
+          "30": 55510.0,
+          "60": 129520.0
+        },
+        "surviving_paths": 0,
+        "paths_per_goal": {
+          "G1": 0,
+          "G2": 0,
+          "G3": 0
+        },
+        "target_risk_per_goal": {
+          "G1": 0.0,
+          "G2": 0.0,
+          "G3": 0.0
+        },
+        "residual_risk": 0.0,
+        "risk_reduction": 15.8216,
+        "risk_reduction_percent": 100.0,
+        "max_target_risk": 0.0,
+        "effects": {
+          "patched_cves": [
+            {
+              "host": "H13",
+              "cve": "CVE-2020-1472"
+            },
+            {
+              "host": "H20",
+              "cve": "CVE-2012-2122"
+            },
+            {
+              "host": "H20",
+              "cve": "CVE-2016-5195"
+            }
+          ],
+          "removed_trusts": [],
+          "fixed_misconfigurations": [
+            {
+              "host": "H26",
+              "misconfiguration": "MC2"
+            }
+          ],
+          "blocked_flows": [],
+          "time_scaling": [],
+          "detect_only": []
+        },
+        "method": "exact",
+        "budget_percentage": 30,
+        "budget_limit": 74010.0,
+        "evaluated_subsets": 39000,
+        "independent_recomputation_verified": true,
+        "fastest_path_mtao": null,
+        "critical_remaining_transitions": []
+      }
+    },
+    "60": {
+      "greedy": {
+        "selected_mitigations": [
+          "M17",
+          "M07",
+          "M09"
+        ],
+        "selected_cost": 18500,
+        "remaining_budget": {
+          "30": 55510.0,
+          "60": 129520.0
+        },
+        "surviving_paths": 0,
+        "paths_per_goal": {
+          "G1": 0,
+          "G2": 0,
+          "G3": 0
+        },
+        "target_risk_per_goal": {
+          "G1": 0.0,
+          "G2": 0.0,
+          "G3": 0.0
+        },
+        "residual_risk": 0.0,
+        "risk_reduction": 15.8216,
+        "risk_reduction_percent": 100.0,
+        "max_target_risk": 0.0,
+        "effects": {
+          "patched_cves": [
+            {
+              "host": "H13",
+              "cve": "CVE-2020-1472"
+            },
+            {
+              "host": "H20",
+              "cve": "CVE-2012-2122"
+            },
+            {
+              "host": "H20",
+              "cve": "CVE-2016-5195"
+            }
+          ],
+          "removed_trusts": [],
+          "fixed_misconfigurations": [
+            {
+              "host": "H26",
+              "misconfiguration": "MC2"
+            }
+          ],
+          "blocked_flows": [],
+          "time_scaling": [],
+          "detect_only": []
+        },
+        "method": "greedy",
+        "budget_percentage": 60,
+        "budget_limit": 148020.0,
+        "selection_steps": [
+          {
+            "mitigation": "M17",
+            "marginal_risk_reduction": 0.5685,
+            "cost": 500,
+            "risk_reduction_per_euro": 0.001137
+          },
+          {
+            "mitigation": "M07",
+            "marginal_risk_reduction": 4.3801,
+            "cost": 3000,
+            "risk_reduction_per_euro": 0.00146003
+          },
+          {
+            "mitigation": "M09",
+            "marginal_risk_reduction": 10.873,
+            "cost": 15000,
+            "risk_reduction_per_euro": 0.00072487
+          }
+        ],
+        "independent_recomputation_verified": true,
+        "fastest_path_mtao": null,
+        "critical_remaining_transitions": []
+      },
+      "exact": {
+        "selected_mitigations": [
+          "M07",
+          "M09",
+          "M17"
+        ],
+        "selected_cost": 18500,
+        "remaining_budget": {
+          "30": 55510.0,
+          "60": 129520.0
+        },
+        "surviving_paths": 0,
+        "paths_per_goal": {
+          "G1": 0,
+          "G2": 0,
+          "G3": 0
+        },
+        "target_risk_per_goal": {
+          "G1": 0.0,
+          "G2": 0.0,
+          "G3": 0.0
+        },
+        "residual_risk": 0.0,
+        "risk_reduction": 15.8216,
+        "risk_reduction_percent": 100.0,
+        "max_target_risk": 0.0,
+        "effects": {
+          "patched_cves": [
+            {
+              "host": "H13",
+              "cve": "CVE-2020-1472"
+            },
+            {
+              "host": "H20",
+              "cve": "CVE-2012-2122"
+            },
+            {
+              "host": "H20",
+              "cve": "CVE-2016-5195"
+            }
+          ],
+          "removed_trusts": [],
+          "fixed_misconfigurations": [
+            {
+              "host": "H26",
+              "misconfiguration": "MC2"
+            }
+          ],
+          "blocked_flows": [],
+          "time_scaling": [],
+          "detect_only": []
+        },
+        "method": "exact",
+        "budget_percentage": 60,
+        "budget_limit": 148020.0,
+        "evaluated_subsets": 182771,
+        "independent_recomputation_verified": true,
+        "fastest_path_mtao": null,
+        "critical_remaining_transitions": []
+      }
+    }
+  },
+  "notes": [
+    "M18 is detect-only and therefore does not change path feasibility or the risk metric.",
+    "M14 doubles every transition's mean time to attack. Because Task 4 likelihood is normalised by the fastest surviving path, uniform all-host time scaling leaves relative likelihood and risk unchanged while doubling MTAO.",
+    "Exact search uses path-removal masks only for feasibility controls; selected plans are independently rebuilt and re-scored through Task 4 before results are written."
+  ],
+  "computation_time_ms": 16101.3
+}

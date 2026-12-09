@@ -1,0 +1,5 @@
+budget_percentage,method,selected_mitigations,selected_cost,surviving_paths,residual_risk,risk_reduction,risk_reduction_percent,max_target_risk,G1_risk,G2_risk,G3_risk
+30,greedy,M17 | M07 | M09,18500,0,0.0,15.8216,100.0,0.0,0.0,0.0,0.0
+30,exact,M07 | M09 | M17,18500,0,0.0,15.8216,100.0,0.0,0.0,0.0,0.0
+60,greedy,M17 | M07 | M09,18500,0,0.0,15.8216,100.0,0.0,0.0,0.0,0.0
+60,exact,M07 | M09 | M17,18500,0,0.0,15.8216,100.0,0.0,0.0,0.0,0.0
