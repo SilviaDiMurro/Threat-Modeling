@@ -1,98 +1,46 @@
 {
-  "model": "MultiGraph",
-  "max_depth": 7,
-  "multigraph_nodes": 82,
-  "multigraph_edges": 343,
+  "model": "MultiGraph (state-based directed multigraph)",
+  "graph_nodes": 82,
+  "graph_edges": 343,
+  "reachability_tuples": 266,
+  "path_scope": {
+    "host_acyclic": true,
+    "max_transitions": 7,
+    "edge_distinct": true
+  },
   "paths_per_goal": {
     "G1": 5040,
     "G2": 15741,
     "G3": 627
   },
   "total_paths": 21408,
-  "depth_distribution": {
-    "1": 1,
-    "2": 9,
-    "3": 61,
-    "4": 303,
-    "5": 1272,
-    "6": 4644,
-    "7": 15118
-  },
   "target_risk_per_goal": {
     "G1": 2.5315,
     "G2": 10.873,
     "G3": 2.4171
   },
-  "best_path_per_goal": {
-    "G1": {
-      "scenario": "S2",
-      "goal": "G1",
-      "edges": [
-        "CVE-2017-5638:8080",
-        "T9(db-credentials-in-config)",
-        "CVE-2016-5195"
-      ],
-      "edge_ids": [
-        "CVE-2017-5638",
-        "T9",
-        "CVE-2016-5195"
-      ],
-      "sequence": "H10(U) -> [CVE-2017-5638:8080] H17(R) -> [T9(db-credentials-in-config)] H20(U) -> [CVE-2016-5195] H20(R)",
-      "steps": 3,
-      "mtao": 4.2951,
-      "impact": 10.873,
-      "likelihood": 0.2328,
-      "risk": 2.5315,
-      "rank": 229
-    },
-    "G2": {
-      "scenario": "S2",
-      "goal": "G2",
-      "edges": [
-        "CVE-2020-1472:445"
-      ],
-      "edge_ids": [
-        "CVE-2020-1472"
-      ],
-      "sequence": "H10(U) -> [CVE-2020-1472:445] H13(R)",
-      "steps": 1,
-      "mtao": 1.0,
-      "impact": 10.873,
-      "likelihood": 1.0,
-      "risk": 10.873,
-      "rank": 1
-    },
-    "G3": {
-      "scenario": "S2",
-      "goal": "G3",
-      "edges": [
-        "MC2:22",
-        "T1(ssh-key)",
-        "T3(backup-agent-credentials)"
-      ],
-      "edge_ids": [
-        "MC2",
-        "T1",
-        "T3"
-      ],
-      "sequence": "H10(U) -> [MC2:22] H26(U) -> [T1(ssh-key)] H18(U) -> [T3(backup-agent-credentials)] H21(U)",
-      "steps": 3,
-      "mtao": 3.4641,
-      "impact": 8.373,
-      "likelihood": 0.2887,
-      "risk": 2.4171,
-      "rank": 243
-    }
-  },
-  "computation_time_ms": 322.14,
+  "computation_time_ms": 1279.57,
   "top_3_paths": [
     {
       "scenario": "S2",
       "goal": "G2",
+      "nodes": [
+        [
+          "H10",
+          "user"
+        ],
+        [
+          "H13",
+          "root"
+        ]
+      ],
+      "edge_keys": [
+        0
+      ],
       "edges": [
         "CVE-2020-1472:445"
       ],
-      "edge_ids": [
+      "transition_ids": [
         "CVE-2020-1472"
       ],
       "sequence": "H10(U) -> [CVE-2020-1472:445] H13(R)",
@@ -106,15 +54,33 @@
     {
       "scenario": "S2",
       "goal": "G2",
+      "nodes": [
+        [
+          "H10",
+          "user"
+        ],
+        [
+          "H17",
+          "user"
+        ],
+        [
+          "H13",
+          "root"
+        ]
+      ],
+      "edge_keys": [
+        0,
+        0
+      ],
       "edges": [
         "CVE-2017-5638:8080",
         "CVE-2020-1472:445"
       ],
-      "edge_ids": [
+      "transition_ids": [
         "CVE-2017-5638",
         "CVE-2020-1472"
       ],
-      "sequence": "H10(U) -> [CVE-2017-5638:8080] H17(R) -> [CVE-2020-1472:445] H13(R)",
+      "sequence": "H10(U) -> [CVE-2017-5638:8080] H17(U) -> [CVE-2020-1472:445] H13(R)",
       "steps": 2,
       "mtao": 2.0,
       "impact": 10.873,
@@ -125,15 +91,33 @@
     {
       "scenario": "S2",
       "goal": "G2",
+      "nodes": [
+        [
+          "H10",
+          "user"
+        ],
+        [
+          "H14",
+          "user"
+        ],
+        [
+          "H13",
+          "root"
+        ]
+      ],
+      "edge_keys": [
+        0,
+        0
+      ],
       "edges": [
         "CVE-2017-7494:445",
         "CVE-2020-1472:445"
       ],
-      "edge_ids": [
+      "transition_ids": [
         "CVE-2017-7494",
         "CVE-2020-1472"
       ],
-      "sequence": "H10(U) -> [CVE-2017-7494:445] H14(R) -> [CVE-2020-1472:445] H13(R)",
+      "sequence": "H10(U) -> [CVE-2017-7494:445] H14(U) -> [CVE-2020-1472:445] H13(R)",
       "steps": 2,
       "mtao": 2.0,
       "impact": 10.873,

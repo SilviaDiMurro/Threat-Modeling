@@ -1,4 +1,7 @@
-# Runtime dependency for the typed system graph and later attack graph.
+# Graph modelling and visualisation
 networkx==3.2.1
-matplotlib>=3.9.0
-pytest==9.2.0
+matplotlib==3.9.4
+
+# Test runner used by Task 2--Task 5 tests
+pytest==8.3.5
+
