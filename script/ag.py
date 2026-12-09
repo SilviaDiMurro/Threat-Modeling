@@ -1,35 +1,37 @@
 import csv
 import json
-import os
 import time
 from pathlib import Path
 import matplotlib.pyplot as plt
 import matplotlib.patches as mpatches
 import networkx as nx
 
+# CVSS v3.1 base metrics and technical capability mapping for the 22 CVEs in network.json
+# Format: (AV, AC, PR, UI, C, I, A, capability_override)
+# capability_override: None (use CIA impact), "none" (info disclosure only), "user" (foothold/creds), "root"
 CVE_CVSS_V31 = {
-    "CVE-2021-41773": ("N", "L", "N", "N", "H", "H", "H", False),  # H01 Apache 2.4.49 RCE
-    "CVE-2021-26855": ("N", "L", "N", "N", "H", "H", "H", False),  # H03 Exchange ProxyLogon
-    "CVE-2019-11510": ("N", "L", "N", "N", "H", "N", "N", True),   # H04 Pulse Secure arbitrary file read (VPN creds)
-    "CVE-2011-2523":  ("N", "L", "N", "N", "H", "H", "H", False),  # H05 vsftpd backdoor
-    "CVE-2017-0144":  ("N", "H", "N", "N", "H", "H", "H", False),  # H07 EternalBlue
-    "CVE-2019-0708":  ("N", "L", "N", "N", "H", "H", "H", False),  # H08 BlueKeep
-    "CVE-2021-4034":  ("L", "L", "L", "N", "H", "H", "H", False),  # H09, H21 PwnKit
-    "CVE-2021-34527": ("N", "L", "L", "N", "H", "H", "H", False),  # H10 PrintNightmare
-    "CVE-2021-3156":  ("L", "L", "L", "N", "H", "H", "H", False),  # H11, H25 Baron Samedit (sudo)
-    "CVE-2020-1472":  ("N", "L", "N", "N", "H", "H", "H", False),  # H13 Zerologon
-    "CVE-2017-7494":  ("N", "L", "N", "N", "H", "H", "H", False),  # H14 SambaCry
-    "CVE-2022-26134": ("N", "L", "N", "N", "H", "H", "H", False),  # H15 Confluence OGNL RCE
-    "CVE-2021-22205": ("N", "L", "N", "N", "H", "H", "H", False),  # H16 GitLab ExifTool RCE
-    "CVE-2017-5638":  ("N", "L", "N", "N", "H", "H", "H", False),  # H17 Apache Struts2 RCE
-    "CVE-2022-0847":  ("L", "L", "L", "N", "H", "H", "H", False),  # H18 Dirty Pipe
-    "CVE-2021-44228": ("N", "L", "N", "N", "H", "H", "H", False),  # H19 Log4Shell
-    "CVE-2012-2122":  ("N", "H", "N", "N", "L", "L", "L", False),  # H20 MySQL auth bypass (grants user)
-    "CVE-2016-5195":  ("L", "L", "L", "N", "H", "H", "H", False),  # H20 Dirty COW (grants root)
-    "CVE-2022-22965": ("N", "L", "N", "N", "H", "H", "H", False),  # H23 Spring4Shell
-    "CVE-2018-7600":  ("N", "L", "N", "N", "H", "H", "H", False),  # H24 Drupalgeddon2
-    "CVE-2018-15473": ("N", "L", "N", "N", "L", "N", "N", False),  # H26 OpenSSH user enum
-    "CVE-2021-43798": ("N", "L", "N", "N", "H", "N", "N", False),  # H27 Grafana directory traversal
+    "CVE-2021-41773": ("N", "L", "N", "N", "H", "H", "H", None),    # H01 Apache 2.4.49 RCE -> root
+    "CVE-2021-26855": ("N", "L", "N", "N", "H", "H", "H", None),    # H03 Exchange ProxyLogon RCE -> root
+    "CVE-2019-11510": ("N", "L", "N", "N", "H", "N", "N", "user"),  # H04 Pulse Secure arbitrary file read (VPN creds -> user, no root)
+    "CVE-2011-2523":  ("N", "L", "N", "N", "H", "H", "H", None),    # H05 vsftpd backdoor RCE -> root
+    "CVE-2017-0144":  ("N", "H", "N", "N", "H", "H", "H", None),    # H07 EternalBlue RCE -> root
+    "CVE-2019-0708":  ("N", "L", "N", "N", "H", "H", "H", None),    # H08 BlueKeep RCE -> root
+    "CVE-2021-4034":  ("L", "L", "L", "N", "H", "H", "H", None),    # H09, H21 PwnKit LPE -> root
+    "CVE-2021-34527": ("N", "L", "L", "N", "H", "H", "H", None),    # H10 PrintNightmare RCE -> root
+    "CVE-2021-3156":  ("L", "L", "L", "N", "H", "H", "H", None),    # H11, H25 Baron Samedit (sudo) LPE -> root
+    "CVE-2020-1472":  ("N", "L", "N", "N", "H", "H", "H", None),    # H13 Zerologon -> root
+    "CVE-2017-7494":  ("N", "L", "N", "N", "H", "H", "H", None),    # H14 SambaCry RCE -> root
+    "CVE-2022-26134": ("N", "L", "N", "N", "H", "H", "H", None),    # H15 Confluence OGNL RCE -> root
+    "CVE-2021-22205": ("N", "L", "N", "N", "H", "H", "H", None),    # H16 GitLab ExifTool RCE -> root
+    "CVE-2017-5638":  ("N", "L", "N", "N", "H", "H", "H", None),    # H17 Apache Struts2 RCE -> root
+    "CVE-2022-0847":  ("L", "L", "L", "N", "H", "H", "H", None),    # H18 Dirty Pipe LPE -> root
+    "CVE-2021-44228": ("N", "L", "N", "N", "H", "H", "H", None),    # H19 Log4Shell RCE -> root
+    "CVE-2012-2122":  ("N", "H", "N", "N", "L", "L", "L", "user"),  # H20 MySQL auth bypass -> user
+    "CVE-2016-5195":  ("L", "L", "L", "N", "H", "H", "H", None),    # H20 Dirty COW LPE -> root
+    "CVE-2022-22965": ("N", "L", "N", "N", "H", "H", "H", None),    # H23 Spring4Shell RCE -> root
+    "CVE-2018-7600":  ("N", "L", "N", "N", "H", "H", "H", None),    # H24 Drupalgeddon2 RCE -> root
+    "CVE-2018-15473": ("N", "L", "N", "N", "L", "N", "N", "none"),  # H26 OpenSSH username enumeration (info disclosure -> none)
+    "CVE-2021-43798": ("N", "L", "N", "N", "H", "N", "N", "none"),  # H27 Grafana directory traversal (info disclosure -> none)
 }
 
 AV_WEIGHT = {"N": 0.85, "A": 0.62, "L": 0.55, "P": 0.20}
@@ -42,14 +44,16 @@ PRIV_ORDER = {"none": 0, "user": 1, "root": 2}
 
 
 def pre_condition(av: str, pr: str) -> tuple[str, str]:
-    """Restituisce (tipo_accesso, privilegio_minimo) dai parametri CVSS."""
+    """Return (access_type, minimum_privilege) from CVSS parameters."""
     access = "REMOTE" if av == "N" else "LOCAL"
     req_priv = {"N": "none", "L": "user", "H": "root"}[pr]
     return access, req_priv
 
 
-def post_condition(c: str, i: str, a: str) -> str:
-    """Restituisce il privilegio ottenuto dal massimo impatto CIA."""
+def post_condition(c: str, i: str, a: str, capability_override: str | None = None) -> str:
+    """Return the gained privilege using technical capability overrides and CIA impact abstraction."""
+    if capability_override is not None:
+        return capability_override
     impacts = [c, i, a]
     if "H" in impacts:
         return "root"
@@ -59,20 +63,21 @@ def post_condition(c: str, i: str, a: str) -> str:
 
 
 def compute_lambda(av: str, ac: str, pr: str, ui: str) -> float:
-    """Calcola il rate di exploitability lambda_i (normalizzato in (0, 1])."""
+    """Compute the normalized exploitability rate lambda_i in (0, 1]."""
     raw = AV_WEIGHT[av] * AC_WEIGHT[ac] * PR_WEIGHT[pr] * UI_WEIGHT[ui]
+    # Normalize against the theoretical maximum (0.85 * 0.77 * 0.85 * 0.85 = 0.4728)
     return round(min(1.0, raw / 0.4728), 4)
 
 
 def compute_cia_impact(c: str, i: str, a: str, criticality: int) -> float:
-    """Combina l'impatto CIA CVSS (scala 0-10) con la criticità dell'asset (1-5)."""
+    """Combine the CVSS CIA impact score with the asset criticality (1-5)."""
     isc_base = 1 - ((1 - CIA_WEIGHT[c]) * (1 - CIA_WEIGHT[i]) * (1 - CIA_WEIGHT[a]))
-    cvss_impact = 6.42 * isc_base  # scala fino a ~6.0
+    cvss_impact = 6.42 * isc_base
     return round(cvss_impact + criticality, 3)
 
 
 def build_service_reachability(data: dict) -> set[tuple[str, str, int]]:
-    """Ricostruisce la reachability service-aware coerente con Task 1."""
+    """Reconstruct port-level service-aware reachability consistent with Task 1 (266 tuples)."""
     hosts = {h["id"]: h for h in data["network"]["hosts"]}
     zone_hosts = {}
     for h in hosts.values():
@@ -86,6 +91,7 @@ def build_service_reachability(data: dict) -> set[tuple[str, str, int]]:
 
     reachable = set()
 
+    # 1. Intra-zone connectivity (Assumption A3 / Task 1)
     for z, h_list in zone_hosts.items():
         for src in h_list:
             for dst in h_list:
@@ -94,6 +100,7 @@ def build_service_reachability(data: dict) -> set[tuple[str, str, int]]:
                         if h_id == dst:
                             reachable.add((src, dst, port))
 
+    # 2. Explicit firewall allow rules
     for rule in data["network"]["firewall_rules"]:
         if rule["action"] != "allow":
             continue
@@ -117,7 +124,7 @@ def build_service_reachability(data: dict) -> set[tuple[str, str, int]]:
 
 
 def build_attack_graph(data: dict) -> nx.MultiDiGraph:
-    """Costruisce il TVA Attack Graph diretto sugli stati (host, privilege)."""
+    """Build the directed MultiGraph attack graph over (host, privilege) states."""
     G = nx.MultiDiGraph()
     hosts = {h["id"]: h for h in data["network"]["hosts"]}
     reachable = build_service_reachability(data)
@@ -127,10 +134,10 @@ def build_attack_graph(data: dict) -> nx.MultiDiGraph:
         for priv in ["none", "user", "root"]:
             G.add_node((h_id, priv), host=h_id, priv=priv, zone=h["zone"], criticality=h["criticality"])
 
-    for h_id in hosts:
-        G.add_edge((h_id, "root"), (h_id, "user"), label="priv_downgrade", step_type="implicit",
-                   lambda_val=1.0, impact=compute_cia_impact("H", "H", "H", hosts[h_id]["criticality"]))
+    # Privilege monotonicity (root satisfies user prerequisites) is enforced directly in outgoing edges;
+    # no artificial priv_downgrade edges are added.
 
+    # 1. CVE exploit transitions (18 remote host-level instances, 6 local escalation instances)
     for h_id, h in hosts.items():
         service_ports = {s["name"]: s["port"] for s in h.get("services", [])}
         for vuln in h.get("vulnerabilities", []):
@@ -139,9 +146,14 @@ def build_attack_graph(data: dict) -> nx.MultiDiGraph:
             port = service_ports.get(srv, 0)
             if cve not in CVE_CVSS_V31:
                 continue
-            av, ac, pr, ui, c, i, a, is_cred = CVE_CVSS_V31[cve]
+            av, ac, pr, ui, c, i, a, cap_override = CVE_CVSS_V31[cve]
             access, req_priv = pre_condition(av, pr)
-            gained_priv = post_condition(c, i, a)
+            gained_priv = post_condition(c, i, a, cap_override)
+
+            # Information-disclosure-only vulnerabilities (e.g., CVE-2018-15473, CVE-2021-43798) grant no privilege
+            if gained_priv == "none":
+                continue
+
             lam = compute_lambda(av, ac, pr, ui)
             imp = compute_cia_impact(c, i, a, h["criticality"])
 
@@ -154,23 +166,19 @@ def build_attack_graph(data: dict) -> nx.MultiDiGraph:
                             lambda_val=lam, impact=imp
                         )
             else:
+                edge_label = f"{cve}(creds)" if cap_override == "user" and h_id == "H04" else f"{cve}:{port}"
+                step_kind = "cred_theft" if cap_override == "user" and h_id == "H04" else "cve_remote"
                 for (src_h, dst_h, r_port) in reachable:
                     if dst_h == h_id and r_port == port:
                         src_privs = ["none"] if src_h == "internet" else ["user", "root"]
                         for sp in src_privs:
-                            if PRIV_ORDER[gained_priv] > 0:
-                                G.add_edge(
-                                    (src_h, sp), (h_id, gained_priv),
-                                    label=f"{cve}:{port}", step_type="cve_remote", cve=cve,
-                                    lambda_val=lam, impact=imp
-                                )
-                            if is_cred and h_id == "H04":
-                                G.add_edge(
-                                    (src_h, sp), ("H04", "user"),
-                                    label=f"{cve}(creds)", step_type="cred_theft", cve=cve,
-                                    lambda_val=lam, impact=imp
-                                )
+                            G.add_edge(
+                                (src_h, sp), (h_id, gained_priv),
+                                label=edge_label, step_type=step_kind, cve=cve,
+                                lambda_val=lam, impact=imp
+                            )
 
+    # 2. Misconfiguration transitions (MC1, MC2)
     for h_id, h in hosts.items():
         service_ports = {s["name"]: s["port"] for s in h.get("services", [])}
         for mc in h.get("misconfigurations", []):
@@ -189,7 +197,9 @@ def build_attack_graph(data: dict) -> nx.MultiDiGraph:
                             lambda_val=lam, impact=imp
                         )
 
-    any_reachable_pair = {(s, d) for (s, d, _) in reachable}
+    # 3. Trust relation transitions (T1-T9)
+    # Consistent with Task 1, declared trust relations are directional credential/authorization actions
+    # and do not require an additional service-port reachability edge.
     for tr in data["network"]["trust_relations"]:
         t_id = tr["id"]
         src_h = tr["from_host"]
@@ -205,10 +215,6 @@ def build_attack_graph(data: dict) -> nx.MultiDiGraph:
             hosts[dst_h]["criticality"]
         )
 
-        is_conn = (src_h, dst_h) in any_reachable_pair or (src_h == "H18" and dst_h in {"H20", "H21", "H22"})
-        if not is_conn:
-            continue
-
         for sp in ["user", "root"]:
             if PRIV_ORDER[sp] >= PRIV_ORDER[req_src_priv]:
                 G.add_edge(
@@ -221,13 +227,14 @@ def build_attack_graph(data: dict) -> nx.MultiDiGraph:
 
 
 def enumerate_and_score_paths(G: nx.MultiDiGraph, data: dict, max_depth: int = 7) -> list[dict]:
-    """Enumera i simple path dagli scenari S1/S2 ai goal G1/G2/G3 e calcola le metriche di rischio."""
+    """Enumerate simple host-acyclic edge paths on the MultiDiGraph up to max_depth and compute risk metrics."""
     scenarios = {
         "S1": ("internet", "none"),
         "S2": ("H10", "user"),
     }
     goals = {g["id"]: (g["host"], g["privilege"]) for g in data["goals"]}
 
+    # Forward-backward reachability pruning
     forward_nodes = set()
     for start_node in scenarios.values():
         if start_node in G:
@@ -242,47 +249,75 @@ def enumerate_and_score_paths(G: nx.MultiDiGraph, data: dict, max_depth: int = 7
     active_nodes = forward_nodes & backward_nodes
     G_pruned = G.subgraph(active_nodes).copy()
 
-    G_simple = nx.DiGraph()
-    for u, v, edata in G_pruned.edges(data=True):
+    # Preserve all parallel edges in G_pruned (do not collapse MultiDiGraph into DiGraph)
+    adj: dict[tuple[str, str], list[tuple[tuple[str, str], int, dict]]] = {}
+    for u, v, key, edata in G_pruned.edges(keys=True, data=True):
         if u == v:
             continue
-        if not G_simple.has_edge(u, v) or edata["lambda_val"] > G_simple[u][v]["lambda_val"]:
-            G_simple.add_edge(u, v, **edata)
+        adj.setdefault(u, []).append((v, key, edata))
 
     raw_paths = []
+
+    def dfs(
+        curr: tuple[str, str],
+        target: tuple[str, str],
+        s_id: str,
+        g_id: str,
+        node_path: list[tuple[str, str]],
+        edge_list: list[dict],
+        visited_hosts: set[str],
+    ) -> None:
+        if curr == target:
+            mtao = sum(1.0 / e["lambda_val"] for e in edge_list)
+            impact = edge_list[-1]["impact"]
+            seq_str = " -> ".join(
+                [f"{node_path[0][0]}({node_path[0][1][0].upper()})"] +
+                [f"[{e['label']}] {node_path[i+1][0]}({node_path[i+1][1][0].upper()})" for i, e in enumerate(edge_list)]
+            )
+            raw_paths.append({
+                "scenario": s_id,
+                "goal": g_id,
+                "nodes": list(node_path),
+                "edges": [e["label"] for e in edge_list],
+                "edge_ids": [e.get("cve", e["label"]) for e in edge_list],
+                "sequence": seq_str,
+                "steps": len(edge_list),
+                "mtao": round(mtao, 4),
+                "impact": round(impact, 4),
+            })
+            return
+
+        if len(edge_list) >= max_depth:
+            return
+
+        for nxt, _key, edata in adj.get(curr, []):
+            nxt_host = nxt[0]
+            # Enforce host-acyclic walks: allow same-host escalation (user -> root) but never revisit a left host
+            if nxt_host != curr[0] and nxt_host in visited_hosts:
+                continue
+            if nxt in node_path:
+                continue
+
+            added_host = nxt_host not in visited_hosts
+            if added_host:
+                visited_hosts.add(nxt_host)
+            node_path.append(nxt)
+            edge_list.append(edata)
+
+            dfs(nxt, target, s_id, g_id, node_path, edge_list, visited_hosts)
+
+            edge_list.pop()
+            node_path.pop()
+            if added_host:
+                visited_hosts.remove(nxt_host)
+
     for s_id, start_node in scenarios.items():
-        if start_node not in G_simple:
+        if start_node not in G_pruned:
             continue
         for g_id, target_node in goals.items():
-            if target_node not in G_simple:
+            if target_node not in G_pruned:
                 continue
-            for node_path in nx.all_simple_paths(G_simple, source=start_node, target=target_node, cutoff=max_depth):
-                visited_hosts = [n[0] for n in node_path]
-                compressed_hosts = [visited_hosts[0]] + [
-                    visited_hosts[i] for i in range(1, len(visited_hosts)) if visited_hosts[i] != visited_hosts[i - 1]
-                ]
-                if len(compressed_hosts) != len(set(compressed_hosts)):
-                    continue
-
-                edges = [G_simple[node_path[i]][node_path[i + 1]] for i in range(len(node_path) - 1)]
-                mtao = sum(1.0 / e["lambda_val"] for e in edges)
-                impact = edges[-1]["impact"]
-
-                seq_str = " -> ".join(
-                    [f"{node_path[0][0]}({node_path[0][1][0].upper()})"] +
-                    [f"[{e['label']}] {node_path[i+1][0]}({node_path[i+1][1][0].upper()})" for i, e in enumerate(edges)]
-                )
-
-                raw_paths.append({
-                    "scenario": s_id,
-                    "goal": g_id,
-                    "nodes": node_path,
-                    "edges": [e["label"] for e in edges],
-                    "sequence": seq_str,
-                    "steps": len(edges),
-                    "mtao": round(mtao, 4),
-                    "impact": round(impact, 4),
-                })
+            dfs(start_node, target_node, s_id, g_id, [start_node], [], {start_node[0]})
 
     if not raw_paths:
         return []
@@ -294,7 +329,7 @@ def enumerate_and_score_paths(G: nx.MultiDiGraph, data: dict, max_depth: int = 7
         p["likelihood"] = round(likelihood, 4)
         p["risk"] = round(risk, 4)
 
-    raw_paths.sort(key=lambda x: (-x["risk"], x["mtao"]))
+    raw_paths.sort(key=lambda x: (-x["risk"], x["mtao"], x["sequence"]))
     for idx, p in enumerate(raw_paths, start=1):
         p["rank"] = idx
 
@@ -302,7 +337,7 @@ def enumerate_and_score_paths(G: nx.MultiDiGraph, data: dict, max_depth: int = 7
 
 
 def plot_attack_graph(G: nx.MultiDiGraph, ranked_paths: list[dict], out_path: Path) -> None:
-    """Disegna il sottografo attivo evidenziando i Top 3 path a rischio massimo."""
+    """Plot the active MultiGraph subgraph highlighting the top 3 highest-risk attack paths."""
     relevant_nodes = set()
     for p in ranked_paths:
         relevant_nodes.update(p["nodes"])
@@ -337,15 +372,18 @@ def plot_attack_graph(G: nx.MultiDiGraph, ranked_paths: list[dict], out_path: Pa
             pos[n] = (zone_x.get(z, 4.0), y)
 
     top3 = ranked_paths[:3]
-    top_colors = ["#d62728", "#ff7f0e", "#9467bd"]  
+    top_colors = ["#d62728", "#ff7f0e", "#9467bd"]
 
     edge_colors = {}
     edge_widths = {}
+    edge_labels_top = {}
     for rank_idx, p in reversed(list(enumerate(top3))):
         nodes = p["nodes"]
+        labels = p["edges"]
         for i in range(len(nodes) - 1):
             edge_colors[(nodes[i], nodes[i + 1])] = top_colors[rank_idx]
             edge_widths[(nodes[i], nodes[i + 1])] = 3.0 - rank_idx * 0.4
+            edge_labels_top[(nodes[i], nodes[i + 1])] = labels[i]
 
     plt.figure(figsize=(16, 9), dpi=300)
     ax = plt.gca()
@@ -368,19 +406,18 @@ def plot_attack_graph(G: nx.MultiDiGraph, ranked_paths: list[dict], out_path: Pa
     node_colors = []
     for n in H.nodes():
         if n in starts:
-            node_colors.append("#2ca02c")  
+            node_colors.append("#2ca02c")
         elif n in goals:
-            node_colors.append("#e31a1c")   
+            node_colors.append("#e31a1c")
         else:
-            node_colors.append("#a6cee3")   
+            node_colors.append("#a6cee3")
 
     nx.draw_networkx_nodes(H, pos, node_color=node_colors, node_size=1300, edgecolors="#222222", linewidths=1.2, ax=ax)
 
     labels = {n: f"{n[0]}\n({n[1].upper()})" for n in H.nodes()}
     nx.draw_networkx_labels(H, pos, labels=labels, font_size=8, font_weight="bold", ax=ax)
 
-    top_edge_labels = {e: H.edges[e]["label"] for e in edge_colors}
-    nx.draw_networkx_edge_labels(H, pos, edge_labels=top_edge_labels, font_size=7, font_color="#111111", ax=ax)
+    nx.draw_networkx_edge_labels(H, pos, edge_labels=edge_labels_top, font_size=7, font_color="#111111", ax=ax)
 
     legend_handles = [
         mpatches.Patch(color="#2ca02c", label="Attacker Entry State (S1, S2)"),
@@ -391,21 +428,21 @@ def plot_attack_graph(G: nx.MultiDiGraph, ranked_paths: list[dict], out_path: Pa
         mpatches.Patch(color="#9467bd", label=f"Rank #3 Path (Risk={top3[2]['risk']})" if len(top3) > 2 else "Rank #3"),
     ]
     plt.legend(handles=legend_handles, loc="lower left", fontsize=8, framealpha=0.9)
-    plt.title("ACME Retail Network — TVA Attack Graph (Top 3 Highest-Risk Paths Highlighted)", fontsize=12, fontweight="bold")
+    plt.title("ACME Retail Network — MultiGraph Attack Graph (Top 3 Highest-Risk Paths Highlighted)", fontsize=12, fontweight="bold")
     plt.axis("off")
     plt.tight_layout()
     plt.savefig(out_path, dpi=300)
     plt.close()
 
 
-def run_attack_graph(network_path: str = "network.json", output_dir: str = "output/ag") -> dict:
-    """Pipeline principale per Task 4 (riutilizzabile anche da Task 5)."""
+def run_attack_graph(network_path: str = "network.json", output_dir: str = "output/ag", max_depth: int = 7) -> dict:
+    """Main execution pipeline for Task 4 (also reusable by Task 5)."""
     t0 = time.perf_counter()
     with open(network_path, "r", encoding="utf-8") as f:
         data = json.load(f)
 
     G = build_attack_graph(data)
-    ranked_paths = enumerate_and_score_paths(G, data)
+    ranked_paths = enumerate_and_score_paths(G, data, max_depth=max_depth)
     elapsed_ms = round((time.perf_counter() - t0) * 1000, 2)
 
     out_dir = Path(output_dir)
@@ -413,18 +450,29 @@ def run_attack_graph(network_path: str = "network.json", output_dir: str = "outp
 
     target_risks = {}
     goal_counts = {"G1": 0, "G2": 0, "G3": 0}
+    best_per_goal = {}
     for g_id in ["G1", "G2", "G3"]:
         g_paths = [p for p in ranked_paths if p["goal"] == g_id]
         goal_counts[g_id] = len(g_paths)
         target_risks[g_id] = max((p["risk"] for p in g_paths), default=0.0)
+        if g_paths:
+            best_per_goal[g_id] = {k: v for k, v in g_paths[0].items() if k != "nodes"}
+
+    depth_distribution = {}
+    for p in ranked_paths:
+        d = str(p["steps"])
+        depth_distribution[d] = depth_distribution.get(d, 0) + 1
 
     summary = {
-        "model": "TVA (Topological Vulnerability Analysis)",
-        "tva_nodes": G.number_of_nodes(),
-        "tva_edges": G.number_of_edges(),
+        "model": "MultiGraph",
+        "max_depth": max_depth,
+        "multigraph_nodes": G.number_of_nodes(),
+        "multigraph_edges": G.number_of_edges(),
         "paths_per_goal": goal_counts,
         "total_paths": len(ranked_paths),
+        "depth_distribution": depth_distribution,
         "target_risk_per_goal": target_risks,
+        "best_path_per_goal": best_per_goal,
         "computation_time_ms": elapsed_ms,
         "top_3_paths": [
             {k: v for k, v in p.items() if k != "nodes"} for p in ranked_paths[:3]
