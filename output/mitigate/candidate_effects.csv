@@ -5,14 +5,14 @@ M03,Patch Pulse Secure on H04,patch,6000,9835,15.8216,0.0,0.0,1.0,2.5315,10.873,
 M04,"Retire vsftpd, move to SFTP on H05",patch,3000,18900,15.8216,0.0,0.0,1.0,2.5315,10.873,2.4171
 M05,Patch Windows 7 workstations (upgrade to Windows 10),patch,25000,4626,15.8216,0.0,0.0,1.0,2.5315,10.873,2.4171
 M06,Patch Struts on H17,patch,5000,10427,15.7578,0.0638,1.276e-05,1.0,2.4677,10.873,2.4171
-M07,Patch Zerologon and enforce secure channel on H13,patch,3000,2731,17.1423,-1.3207,-0.00044023,3.4641,8.7693,0.0,8.373
+M07,Patch Zerologon and enforce secure channel on H13,patch,3000,2731,4.9486,10.873,0.00362433,3.4641,2.5315,0.0,2.4171
 M08,"Patch Linux local privilege escalations (polkit, sudo) fleet-wide",patch,8000,21402,15.8216,0.0,0.0,1.0,2.5315,10.873,2.4171
 M09,Upgrade MySQL and kernel on H20,patch,15000,16368,13.2901,2.5315,0.00016877,1.0,0.0,10.873,2.4171
 M10,"Block direct DMZ to DB flow (H01 to H20), route via application tier",block_flow,12000,20985,15.8216,0.0,0.0,1.0,2.5315,10.873,2.4171
 M11,Segment corp-lan from server-lan (allow only AD and file services),block_flow,30000,11304,15.7578,0.0638,2.13e-06,1.0,2.4677,10.873,2.4171
 M12,"Remove cached domain-admin credentials from H11 (tiered admin model, LAPS)",remove_trust,10000,18363,15.7578,0.0638,6.38e-06,1.0,2.4677,10.873,2.4171
 M13,Restrict VPN pool: block H04 to corp-lan except required ports,block_flow,7000,10736,15.8216,0.0,0.0,1.0,2.5315,10.873,2.4171
-M14,Deploy EDR on all servers (halves exploit success: x2 mean time to attack),scale_time,45000,21408,15.8216,0.0,0.0,2.0,2.5315,10.873,2.4171
+M14,Deploy EDR on all servers (halves exploit success: x2 mean time to attack),scale_time,45000,21408,7.9108,7.9108,0.0001758,2.0,1.2657,5.4365,1.2086
 M15,Patch Grafana and Confluence,patch,4000,13035,15.8216,0.0,0.0,1.0,2.5315,10.873,2.4171
 M16,Rotate default printer password,fix_misconfig,200,14063,15.8216,0.0,0.0,1.0,2.5315,10.873,2.4171
 M17,Disable SSH password login and enable lockout on H26,fix_misconfig,500,15595,15.2531,0.5685,0.001137,1.0,2.5315,10.873,1.8486

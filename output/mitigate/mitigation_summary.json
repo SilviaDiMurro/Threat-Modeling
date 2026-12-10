@@ -94,8 +94,8 @@
     "30": {
       "greedy": {
         "selected_mitigations": [
-          "M17",
           "M07",
+          "M17",
           "M09"
         ],
         "selected_cost": 18500,
@@ -149,22 +149,22 @@
         "budget_limit": 74010.0,
         "selection_steps": [
           {
-            "mitigation": "M17",
-            "marginal_risk_reduction": 0.5685,
-            "cost": 500,
-            "risk_reduction_per_euro": 0.001137
+            "mitigation": "M07",
+            "marginal_risk_reduction": 10.873,
+            "cost": 3000,
+            "risk_reduction_per_euro": 0.00362433
           },
           {
-            "mitigation": "M07",
-            "marginal_risk_reduction": 4.3801,
-            "cost": 3000,
-            "risk_reduction_per_euro": 0.00146003
+            "mitigation": "M17",
+            "marginal_risk_reduction": 2.4171,
+            "cost": 500,
+            "risk_reduction_per_euro": 0.0048342
           },
           {
             "mitigation": "M09",
-            "marginal_risk_reduction": 10.873,
+            "marginal_risk_reduction": 2.5315,
             "cost": 15000,
-            "risk_reduction_per_euro": 0.00072487
+            "risk_reduction_per_euro": 0.00016877
           }
         ],
         "independent_recomputation_verified": true,
@@ -235,8 +235,8 @@
     "60": {
       "greedy": {
         "selected_mitigations": [
-          "M17",
           "M07",
+          "M17",
           "M09"
         ],
         "selected_cost": 18500,
@@ -290,22 +290,22 @@
         "budget_limit": 148020.0,
         "selection_steps": [
           {
-            "mitigation": "M17",
-            "marginal_risk_reduction": 0.5685,
-            "cost": 500,
-            "risk_reduction_per_euro": 0.001137
+            "mitigation": "M07",
+            "marginal_risk_reduction": 10.873,
+            "cost": 3000,
+            "risk_reduction_per_euro": 0.00362433
           },
           {
-            "mitigation": "M07",
-            "marginal_risk_reduction": 4.3801,
-            "cost": 3000,
-            "risk_reduction_per_euro": 0.00146003
+            "mitigation": "M17",
+            "marginal_risk_reduction": 2.4171,
+            "cost": 500,
+            "risk_reduction_per_euro": 0.0048342
           },
           {
             "mitigation": "M09",
-            "marginal_risk_reduction": 10.873,
+            "marginal_risk_reduction": 2.5315,
             "cost": 15000,
-            "risk_reduction_per_euro": 0.00072487
+            "risk_reduction_per_euro": 0.00016877
           }
         ],
         "independent_recomputation_verified": true,
@@ -379,5 +379,5 @@
     "M14 doubles every transition's mean time to attack. Because Task 4 likelihood is normalised by the fastest surviving path, uniform all-host time scaling leaves relative likelihood and risk unchanged while doubling MTAO.",
     "Exact search uses path-removal masks only for feasibility controls; selected plans are independently rebuilt and re-scored through Task 4 before results are written."
   ],
-  "computation_time_ms": 16101.3
+  "computation_time_ms": 16373.59
 }

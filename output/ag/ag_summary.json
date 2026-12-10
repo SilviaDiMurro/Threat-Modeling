@@ -19,7 +19,7 @@
     "G2": 10.873,
     "G3": 2.4171
   },
-  "computation_time_ms": 1279.57,
+  "computation_time_ms": 565.78,
   "top_3_paths": [
     {
       "scenario": "S2",
