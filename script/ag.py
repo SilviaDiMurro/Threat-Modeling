@@ -43,6 +43,7 @@ PR_WEIGHT = {"N": 0.85, "L": 0.62, "H": 0.27}
 UI_WEIGHT = {"N": 0.85, "R": 0.62}
 CIA_WEIGHT = {"N": 0.0, "L": 0.22, "H": 0.56}
 PRIV_ORDER = {"none": 0, "user": 1, "root": 2}
+MTAO_MIN = 1.0  
 
 NO_FOOTHOLD_CVES = {"CVE-2018-15473", "CVE-2021-43798"}
 
@@ -389,9 +390,8 @@ def enumerate_and_score_paths(graph: nx.MultiDiGraph, data: Mapping[str, Any], m
 
     if not raw_paths:
         return []
-    fastest = min(path["mtao"] for path in raw_paths)
     for path in raw_paths:
-        likelihood = fastest / path["mtao"]
+        likelihood = min(1.0, MTAO_MIN / path["mtao"])
         path["likelihood"] = round(likelihood, 4)
         path["risk"] = round(likelihood * path["impact"], 4)
     raw_paths.sort(key=lambda path: (-path["risk"], path["mtao"], path["sequence"]))
