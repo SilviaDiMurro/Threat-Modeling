@@ -47,28 +47,34 @@ def test_block_flow_uses_a_precise_overlay_and_removes_the_matching_reachability
     assert len(model["network"]["firewall_rules"]) == len(data["network"]["firewall_rules"])
 
 
-def test_mask_evaluation_recomputes_relative_likelihood_after_fastest_path_removal():
+def test_mask_evaluation_matches_full_recomputation_and_m07_only_touches_g2():
     data = load_net()
     catalogue, _ = build_path_catalogue(data, max_depth=7)
+    baseline = catalogue.evaluate([])
     masked = catalogue.evaluate(["M07"])
     direct = evaluate_directly(data, ["M07"], max_depth=7)
 
     assert masked.target_risk_per_goal == direct["target_risk_per_goal"]
     assert masked.residual_risk == direct["residual_risk"]
-    # Removing the globally fastest Zerologon path raises relative likelihood
-    # for remaining paths; Task 5 must recompute rather than reuse baseline risk.
-    assert masked.residual_risk > catalogue.evaluate([]).residual_risk
+    assert masked.target_risk_per_goal["G2"] == 0.0
+    assert masked.target_risk_per_goal["G1"] == baseline.target_risk_per_goal["G1"]
+    assert masked.target_risk_per_goal["G3"] == baseline.target_risk_per_goal["G3"]
+    assert masked.residual_risk < baseline.residual_risk
 
 
-def test_edr_doubles_mtao_but_not_relative_risk_under_the_task4_normalisation():
+def test_edr_doubles_mtao_and_halves_risk_with_fixed_reference():
     data = load_net()
+    catalogue, _ = build_path_catalogue(data, max_depth=7)
     baseline = evaluate_directly(data, [], max_depth=7)
     edr_only = evaluate_directly(data, ["M14"], max_depth=7)
 
     assert edr_only["surviving_paths"] == baseline["surviving_paths"]
-    assert edr_only["target_risk_per_goal"] == baseline["target_risk_per_goal"]
     assert edr_only["fastest_path_mtao"] == baseline["fastest_path_mtao"] * 2
-
+    masked = catalogue.evaluate(["M14"]).target_risk_per_goal
+    for goal, risk in baseline["target_risk_per_goal"].items():
+        assert abs(edr_only["target_risk_per_goal"][goal] - risk / 2) < 1e-3
+        assert abs(masked[goal] - edr_only["target_risk_per_goal"][goal]) < 1e-3
+    
 
 def test_exact_thirty_percent_plan_eliminates_all_bounded_goal_paths_and_is_within_budget():
     data = load_net()

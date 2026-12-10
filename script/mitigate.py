@@ -85,6 +85,7 @@ class PathCatalogue:
     impact_rate_rankings: Dict[str, List[Tuple[float, int]]]
     removal_masks: Dict[str, int]
     transition_masks: Dict[str, int]
+    time_scale_factors: Dict[str, float]
 
     def evaluate(self, selected_ids: Iterable[str], include_counts: bool = True) -> FastEvaluation:
         removed = 0
@@ -92,21 +93,17 @@ class PathCatalogue:
             removed |= self.removal_masks[mitigation_id]
         surviving = self.all_mask & ~removed
         counts = {goal: popcount(surviving & self.goal_masks[goal]) for goal in GOAL_IDS} if include_counts else {}
-        fastest_mtao: Optional[float] = None
-        for mtao, mask in self.mtao_ranking:
-            if surviving & mask:
-                fastest_mtao = mtao
-                break
+        time_scale = 1.0
+        for mitigation_id in selected_ids:
+            time_scale *= self.time_scale_factors.get(mitigation_id, 1.0)
         risks: Dict[str, float] = {}
         for goal in GOAL_IDS:
             risks[goal] = 0.0
-            if fastest_mtao is None:
-                continue
             for impact_rate, mask in self.impact_rate_rankings[goal]:
                 if surviving & mask:
-                    # This is Task 4's recomputed likelihood formula:
-                    # (minimum surviving MTAO / path MTAO) * terminal impact.
-                    risks[goal] = round(fastest_mtao * impact_rate, 4)
+                    # Task 4 formula with fixed reference MTAO_min = 1.0:
+                    # risk = impact / (MTAO * EDR time factor).
+                    risks[goal] = round(impact_rate / time_scale, 4)
                     break
         return FastEvaluation(removed, surviving, counts, risks)
 
@@ -301,6 +298,7 @@ def build_path_catalogue(data: Mapping[str, Any], max_depth: int) -> Tuple[PathC
         paths, (1 << len(paths)) - 1, goal_masks,
         sorted(mtao_groups.items(), key=lambda pair: pair[0]), impact_rate_rankings,
         removal_masks, transition_masks,
+        {mid: float(m["factor"]) for mid, m in index.items() if m["type"] == "scale_time"},
     ), graph
 
 
@@ -462,11 +460,20 @@ def candidate_effects(data: Mapping[str, Any], catalogue: PathCatalogue, baselin
     return rows
 
 
+def values_match(masked: Any, recomputed: Any, tolerance: float = 1e-3) -> bool:
+    """Compare results, allowing 4-decimal rounding differences on risk values."""
+    if isinstance(masked, Mapping) and isinstance(recomputed, Mapping):
+        return masked.keys() == recomputed.keys() and all(values_match(masked[k], recomputed[k], tolerance) for k in masked)
+    if isinstance(masked, float) or isinstance(recomputed, float):
+        return abs(masked - recomputed) <= tolerance
+    return masked == recomputed
+
+
 def verify_record(data: Mapping[str, Any], record: Dict[str, Any], max_depth: int) -> None:
     """Assert the mask-based result equals an independent graph recomputation."""
     direct = evaluate_directly(data, record["selected_mitigations"], max_depth)
     fields = ("surviving_paths", "paths_per_goal", "target_risk_per_goal", "residual_risk")
-    mismatches = {field: {"masked": record[field], "recomputed": direct[field]} for field in fields if record[field] != direct[field]}
+    mismatches = {field: {"masked": record[field], "recomputed": direct[field]} for field in fields if not values_match(record[field], direct[field])}
     if mismatches:
         raise MitigationError("mask evaluation disagrees with graph recomputation: {}".format(mismatches))
     record["independent_recomputation_verified"] = True
