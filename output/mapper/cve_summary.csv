@@ -9,9 +9,9 @@ cve,CVE-2018-15473,5.3,MEDIUM,False,CWE-362,2,,,,unmapped,hop3_capec_attack,"Lin
 cve,CVE-2018-7600,9.8,CRITICAL,True,CWE-20,51,T1690; T1574.006; T1574.007; T1027; T1539; T1036.001; T1553.002,Execution; Stealth; Defense Impairment; Credential Access,Tampering; Elevation of Privilege; Repudiation; Information Disclosure; Spoofing,mapped,,
 cve,CVE-2019-0708,9.8,CRITICAL,True,CWE-416,0,,,,unmapped,hop2_cwe_capec,No CAPEC v3.9 pattern has Related_Weakness for CWE-416
 cve,CVE-2019-11510,10.0,CRITICAL,True,CWE-22,5,,,,unmapped,hop3_capec_attack,"Linked CAPEC patterns (5: CAPEC-126, CAPEC-64, CAPEC-76, CAPEC-78, CAPEC-79) have no ATT&CK Taxonomy_Mapping in CAPEC v3.9"
-cve,CVE-2020-1472,5.5,MEDIUM,True,NVD-CWE-noinfo,0,,,,unmapped,hop1_nvd_cwe,NVD reports NVD-CWE-noinfo instead of a concrete CWE ID
+cve,CVE-2020-1472,10.0,CRITICAL,True,NVD-CWE-noinfo,0,,,,unmapped,hop1_nvd_cwe,NVD reports NVD-CWE-noinfo instead of a concrete CWE ID
 cve,CVE-2021-22205,10.0,CRITICAL,True,CWE-94,3,T1027.006; T1027.009; T1564.009,Stealth,Repudiation,mapped,,
-cve,CVE-2021-26855,9.1,CRITICAL,True,CWE-918,1,,,,unmapped,hop3_capec_attack,Linked CAPEC patterns (1: CAPEC-664) have no ATT&CK Taxonomy_Mapping in CAPEC v3.9
+cve,CVE-2021-26855,9.8,CRITICAL,True,CWE-918,1,,,,unmapped,hop3_capec_attack,Linked CAPEC patterns (1: CAPEC-664) have no ATT&CK Taxonomy_Mapping in CAPEC v3.9
 cve,CVE-2021-3156,7.8,HIGH,True,CWE-193,0,,,,unmapped,hop2_cwe_capec,No CAPEC v3.9 pattern has Related_Weakness for CWE-193
 cve,CVE-2021-34527,8.8,HIGH,True,NVD-CWE-noinfo,0,,,,unmapped,hop1_nvd_cwe,NVD reports NVD-CWE-noinfo instead of a concrete CWE ID
 cve,CVE-2021-4034,7.8,HIGH,True,CWE-787; CWE-125,1,,,,unmapped,hop3_capec_attack,Linked CAPEC patterns (1: CAPEC-540) have no ATT&CK Taxonomy_Mapping in CAPEC v3.9

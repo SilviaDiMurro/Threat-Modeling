@@ -115,7 +115,7 @@ def extract_cvss(cve_obj: Dict[str, Any]) -> Dict[str, Any]:
     for key, ver in [("cvssMetricV31", "3.1"), ("cvssMetricV30", "3.0"), ("cvssMetricV2", "2.0")]:
         items = metrics.get(key, [])
         if items:
-            m = items[0]
+            m = next((x for x in items if x.get("source") == "nvd@nist.gov"), items[0])
             data = m.get("cvssData", {})
             return {
                 "cvss_version": ver,

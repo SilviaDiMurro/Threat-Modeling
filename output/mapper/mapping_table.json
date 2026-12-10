@@ -56,9 +56,9 @@
     "failure_stage": "hop3_capec_attack",
     "unmapped_reason": "Linked CAPEC patterns (1: CAPEC-664) have no ATT&CK Taxonomy_Mapping in CAPEC v3.9",
     "cvss_version": "3.1",
-    "cvss_score": 9.1,
+    "cvss_score": 9.8,
     "cvss_severity": "CRITICAL",
-    "cvss_vector": "CVSS:3.1/AV:N/AC:L/PR:N/UI:N/S:U/C:H/I:H/A:N",
+    "cvss_vector": "CVSS:3.1/AV:N/AC:L/PR:N/UI:N/S:U/C:H/I:H/A:H",
     "in_cisa_kev": true
   },
   {
@@ -336,9 +336,9 @@
     "failure_stage": "hop1_nvd_cwe",
     "unmapped_reason": "NVD reports NVD-CWE-noinfo instead of a concrete CWE ID",
     "cvss_version": "3.1",
-    "cvss_score": 5.5,
-    "cvss_severity": "MEDIUM",
-    "cvss_vector": "CVSS:3.1/AV:L/AC:L/PR:L/UI:N/S:U/C:H/I:N/A:N",
+    "cvss_score": 10.0,
+    "cvss_severity": "CRITICAL",
+    "cvss_vector": "CVSS:3.1/AV:N/AC:L/PR:N/UI:N/S:C/C:H/I:H/A:H",
     "in_cisa_kev": true
   },
   {
