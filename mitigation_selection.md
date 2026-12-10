@@ -24,7 +24,7 @@ The baseline contains 21,408 edge-distinct, host-acyclic paths of at most seven 
 - `scale_time` multiplies attack time; M14 doubles MTAO.
 - `detect_only` does not change path feasibility or risk.
 
-The analysis uses the same likelihood rule as Task 4. It is relative to the fastest surviving path. Therefore M14 doubles all MTAO values but does not change relative likelihood or risk when deployed uniformly on all hosts. M18 is intentionally not selected because it is detect-only.
+The analysis uses the same likelihood rule as Task 4, with a fixed reference MTAO_min = 1.0 across mitigation scenarios. Therefore M14 doubles all MTAO values and approximately halves likelihood and risk when deployed uniformly on all hosts. Applied alone, it reduces aggregate risk from 15.8216 to 7.9108. M18 is intentionally not selected because it is detect-only.
 
 ## Greedy and exact comparison
 
@@ -32,9 +32,9 @@ The greedy baseline selects the largest immediate residual-risk reduction per eu
 
 | Budget | Method | Selected mitigations | Cost | Surviving paths | Residual risk |
 |---|---|---|---:|---:|---:|
-| 30% | Greedy | M17, M07, M09 | €18,500 | 0 | 0.0000 |
+| 30% | Greedy | M07, M17, M09 | €18,500 | 0 | 0.0000 |
 | 30% | Exact | M07, M09, M17 | €18,500 | 0 | 0.0000 |
-| 60% | Greedy | M17, M07, M09 | €18,500 | 0 | 0.0000 |
+| 60% | Greedy | M07, M17, M09 | €18,500 | 0 | 0.0000 |
 | 60% | Exact | M07, M09, M17 | €18,500 | 0 | 0.0000 |
 
 The two methods choose the same set; the different order is only the greedy selection order versus the exact search's canonical ID order. Since the selected set eliminates every path in the declared Task 4 scope, the exact result proves that the additional 30% budget does not improve residual risk for this model.
@@ -51,7 +51,7 @@ The remaining budget is €55,510 under the 30% budget and €129,520 under the 
 
 Before mitigation, the transition that appears in the largest number of bounded paths is `CVE-2020-1472`, present in 18,677 paths. It is followed by `CVE-2019-11510` (11,573), `CVE-2019-0708` (11,400), `CVE-2017-0144` (11,014), and `CVE-2017-5638` (10,981). This confirms that M07 is structurally important even though path frequency alone is not used as the optimisation objective.
 
-A single patch of Zerologon removes the fastest path in the baseline. Because Task 4 likelihood is normalised to the fastest *surviving* path, the relative risk of the remaining paths can increase after M07 alone; this is correctly recomputed rather than hidden. M07 is nevertheless part of the exact solution because, together with M09 and M17, it makes all three goals unreachable within the declared path scope.
+Patching Zerologon through M07 alone eliminates G2 risk while leaving G1 and G3 target risks unchanged under the fixed-reference likelihood model. Aggregate risk decreases from 15.8216 to 4.9486. Together with M09 and M17, M07 makes all three goals unreachable within the declared path scope.
 
 The conclusions apply to edge-distinct, host-acyclic paths of at most seven transitions, as explicitly recorded in `output/ag/ag_summary.json` and `output/mitigate/mitigation_summary.json`.
 

@@ -546,7 +546,7 @@ def run_mitigation_selection(network_path: str = "network.json", output_dir: str
         "budgets": {},
         "notes": [
             "M18 is detect-only and therefore does not change path feasibility or the risk metric.",
-            "M14 doubles every transition's mean time to attack. Because Task 4 likelihood is normalised by the fastest surviving path, uniform all-host time scaling leaves relative likelihood and risk unchanged while doubling MTAO.",
+            "M14 doubles every transition's mean time to attack. With the fixed likelihood reference MTAO_min = 1.0, uniform all-host time scaling approximately halves likelihood and risk while doubling MTAO.",
             "Exact search uses path-removal masks only for feasibility controls; selected plans are independently rebuilt and re-scored through Task 4 before results are written.",
         ],
     }
